@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>FORGE Allenamenti</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root{
   --bg:#05060A; --surface:#0B0D14; --raised:#121522; --raised-2:#181C2C;
@@ -80,7 +80,8 @@ body.palestra input:focus,body.palestra textarea:focus{box-shadow:0 0 0 4px rgba
 .tile.palestra{--accent:var(--aqua)}
 .tile::before{content:"";position:absolute;right:-90px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 65%);opacity:.32;pointer-events:none}
 .tile .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.tile h2{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.tile h2{font-size:44px;font-weight:800;letter-spacing:-.01em;line-height:1;font-family:'Montserrat',var(--display)}
+#discTitle{font-family:'Montserrat',var(--display);letter-spacing:-.01em}
 .tile .arrow{position:absolute;top:24px;right:24px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--accent);font-size:18px;background:rgba(255,255,255,.03)}
 .stats{display:flex;gap:10px;flex-wrap:wrap}
 .stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 16px}
