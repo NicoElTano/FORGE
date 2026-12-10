@@ -236,6 +236,9 @@ body.dragging *{cursor:grabbing!important}
 .sync.busy i{background:var(--violet);box-shadow:0 0 10px var(--violet)}
 .sync.err i{background:var(--danger);box-shadow:0 0 10px var(--danger)}
 @media(max-width:520px){.sync span{display:none}}
+.lang{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line);margin:0 auto 22px}
+.lang button{background:none;border:0;color:var(--muted);padding:7px 16px;border-radius:var(--r-pill);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em}
+.lang button.on{background:var(--white);color:#05060A}
 .prof-panel{margin-top:32px;max-width:720px;display:flex;flex-direction:column;gap:10px}
 .prof-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,var(--raised),var(--surface))}
 .prof-row .pn{font-weight:600;font-size:15px}
@@ -257,14 +260,15 @@ body.dragging *{cursor:grabbing!important}
   <section class="screen" data-s="pin">
     <div class="auth"><div class="auth-inner" id="pinBox">
       <div class="brandmark"><i></i>FORGE</div>
+      <div><div class="lang" role="group" data-ta="Lingua" aria-label="Lingua"><button type="button" data-act="lang" data-l="it">IT</button><button type="button" data-act="lang" data-l="es">ES</button></div></div>
       <h1 class="h1" id="pinTitle"></h1>
       <p class="sub" id="pinSub"></p>
-      <input id="pinCap" type="text" inputmode="numeric" autocomplete="off" aria-label="Codice a 4 cifre" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;border:0;padding:0" />
+      <input id="pinCap" type="text" inputmode="numeric" autocomplete="off" data-ta="Codice a 4 cifre" aria-label="Codice a 4 cifre" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;border:0;padding:0" />
       <div class="pin-dots" id="pinDots">
         <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
       </div>
       <div class="err" id="pinErr"></div>
-      <p class="pin-hint">Digita il codice con la tastiera · Esc per annullare</p>
+      <p class="pin-hint" data-t="Digita il codice con la tastiera · Esc per annullare">Digita il codice con la tastiera · Esc per annullare</p>
       <div class="pad">
         <button class="key" data-act="key" data-d="1">1</button>
         <button class="key" data-act="key" data-d="2">2</button>
@@ -277,16 +281,16 @@ body.dragging *{cursor:grabbing!important}
         <button class="key" data-act="key" data-d="9">9</button>
         <span></span>
         <button class="key" data-act="key" data-d="0">0</button>
-        <button class="key ghost" data-act="pinDel" aria-label="Cancella">⌫</button>
+        <button class="key ghost" data-act="pinDel" data-ta="Cancella" aria-label="Cancella">⌫</button>
       </div>
-      <div class="conn" id="conn"><span id="connTxt"></span><button class="btn btn-sm" id="connRetry" data-act="retry" style="display:none">Riprova</button></div>
+      <div class="conn" id="conn"><span id="connTxt"></span><button class="btn btn-sm" id="connRetry" data-act="retry" data-t="Riprova" style="display:none">Riprova</button></div>
     </div></div>
   </section>
 
   <!-- HOME -->
   <section class="screen" data-s="home">
     <p class="kicker">Dashboard</p>
-    <h1 class="h1" style="margin-bottom:28px">Ciao, <span id="hiName"></span></h1>
+    <h1 class="h1" style="margin-bottom:28px"><span data-t="Ciao,">Ciao,</span> <span id="hiName"></span></h1>
     <div class="tiles" id="tiles"></div>
     <div id="profPanel"></div>
   </section>
@@ -295,7 +299,7 @@ body.dragging *{cursor:grabbing!important}
   <section class="screen" data-s="disc">
     <div class="dhead">
       <div>
-        <button class="link" data-act="home">← Home</button>
+        <button class="link" data-act="home" data-t="← Home">← Home</button>
         <p class="kicker" id="discKicker" style="margin-top:8px"></p>
         <h1 class="h1" id="discTitle" style="margin-bottom:0"></h1>
       </div>
@@ -312,50 +316,50 @@ body.dragging *{cursor:grabbing!important}
     <p class="kicker" id="mSub"></p>
     <h2 class="h2" id="mTitle"></h2>
     <div class="field">
-      <label for="fName">Esercizio</label>
-      <input id="fName" maxlength="60" placeholder="Es. Panca piana" required />
+      <label for="fName" data-t="Esercizio">Esercizio</label>
+      <input id="fName" maxlength="60" placeholder="Es. Panca piana" data-tp="Es. Panca piana" required />
     </div>
     <div class="field" id="tagField">
-      <label>Tipo di allenamento</label>
+      <label data-t="Tipo di allenamento">Tipo di allenamento</label>
       <div class="chips" id="tagChips"></div>
     </div>
     <div class="row2">
       <div class="field">
-        <label for="fReps">Ripetizioni</label>
-        <input id="fReps" maxlength="20" placeholder="Es. 3×10" />
+        <label for="fReps" data-t="Ripetizioni">Ripetizioni</label>
+        <input id="fReps" maxlength="20" placeholder="Es. 3×10" data-tp="Es. 3×10" />
       </div>
       <div class="field">
-        <label for="fMin">Durata</label>
+        <label for="fMin" data-t="Durata">Durata</label>
         <div class="dur">
-          <input id="fMin" type="number" min="0" max="180" inputmode="numeric" placeholder="min" aria-label="Minuti" />
-          <input id="fSec" type="number" min="0" max="59" inputmode="numeric" placeholder="sec" aria-label="Secondi" />
+          <input id="fMin" type="number" min="0" max="180" inputmode="numeric" placeholder="min" aria-label="Minuti" data-ta="Minuti" />
+          <input id="fSec" type="number" min="0" max="59" inputmode="numeric" placeholder="sec" aria-label="Secondi" data-ta="Secondi" />
         </div>
       </div>
       <div class="field">
-        <label for="fRestMin">Recupero</label>
+        <label for="fRestMin" data-t="Recupero">Recupero</label>
         <div class="dur">
-          <input id="fRestMin" type="number" min="0" max="60" inputmode="numeric" placeholder="min" aria-label="Minuti di recupero" />
-          <input id="fRestSec" type="number" min="0" max="59" inputmode="numeric" placeholder="sec" aria-label="Secondi di recupero" />
+          <input id="fRestMin" type="number" min="0" max="60" inputmode="numeric" placeholder="min" aria-label="Minuti di recupero" data-ta="Minuti di recupero" />
+          <input id="fRestSec" type="number" min="0" max="59" inputmode="numeric" placeholder="sec" aria-label="Secondi di recupero" data-ta="Secondi di recupero" />
         </div>
       </div>
       <div class="field">
-        <label for="fRounds">Round</label>
+        <label for="fRounds" data-t="Round">Round</label>
         <div class="stepper">
-          <button type="button" class="step" data-act="roundDec" aria-label="Meno round">−</button>
+          <button type="button" class="step" data-act="roundDec" aria-label="Meno round" data-ta="Meno round">−</button>
           <input id="fRounds" type="number" min="0" max="50" inputmode="numeric" placeholder="–" />
-          <button type="button" class="step" data-act="roundInc" aria-label="Più round">+</button>
+          <button type="button" class="step" data-act="roundInc" aria-label="Più round" data-ta="Più round">+</button>
         </div>
       </div>
       <div class="field" style="grid-column:1/-1">
-        <label for="fNote">Nota</label>
-        <textarea id="fNote" rows="2" maxlength="200" placeholder="Es. Schiena dritta, 2 secondi in discesa"></textarea>
+        <label for="fNote" data-t="Nota">Nota</label>
+        <textarea id="fNote" rows="2" maxlength="200" placeholder="Es. Schiena dritta, 2 secondi in discesa" data-tp="Es. Schiena dritta, 2 secondi in discesa"></textarea>
       </div>
     </div>
     <div class="actions">
-      <button type="button" class="btn" data-act="closeModal">Annulla</button>
+      <button type="button" class="btn" data-act="closeModal" data-t="Annulla">Annulla</button>
       <span class="spacer"></span>
-      <button type="button" class="btn btn-danger" data-act="mDelete" id="mDelete">Elimina</button>
-      <button type="submit" class="btn btn-primary">Salva</button>
+      <button type="button" class="btn btn-danger" data-act="mDelete" id="mDelete" data-t="Elimina">Elimina</button>
+      <button type="submit" class="btn btn-primary" data-t="Salva">Salva</button>
     </div>
   </form>
 </div>
@@ -364,11 +368,11 @@ body.dragging *{cursor:grabbing!important}
 <div class="overlay" id="pickOverlay">
   <div class="sheet">
     <p class="kicker" id="pSub"></p>
-    <h2 class="h2">Aggiungi esercizio</h2>
+    <h2 class="h2" data-t="Aggiungi esercizio">Aggiungi esercizio</h2>
     <div class="pick-areas" id="pickAreas"></div>
     <div class="pick-list" id="pickList"></div>
     <div class="actions">
-      <button type="button" class="btn" data-act="pickNew">+ Nuovo esercizio</button>
+      <button type="button" class="btn" data-act="pickNew" data-t="+ Nuovo esercizio">+ Nuovo esercizio</button>
       <span class="spacer"></span>
       <button type="button" class="btn btn-primary" data-act="pickClose" id="pickDone">Chiudi</button>
     </div>
@@ -385,6 +389,16 @@ const CFG = { url: 'https://bwilqeevnwxgeviqntax.supabase.co', key: 'sb_publisha
 const CONFIGURED = /^https?:\/\/[^_]/.test(CFG.url) && CFG.key.length > 20 && CFG.key.indexOf('__') !== 0;
 
 const PID = new URLSearchParams(location.search).get('p') || '';
+const ES = {"Codice a 4 cifre": "Código de 4 cifras", "Digita il codice con la tastiera · Esc per annullare": "Escribe el código con el teclado · Esc para cancelar", "Cancella": "Borrar", "Riprova": "Reintentar", "Ciao,": "Hola,", "← Home": "← Inicio", "Lingua": "Idioma", "Esercizio": "Ejercicio", "Es. Panca piana": "Ej. Press de banca", "Tipo di allenamento": "Tipo de entrenamiento", "Parte del corpo": "Parte del cuerpo", "Ripetizioni": "Repeticiones", "Es. 3×10": "Ej. 3×10", "Durata": "Duración", "Minuti": "Minutos", "Secondi": "Segundos", "Recupero": "Descanso", "Minuti di recupero": "Minutos de descanso", "Secondi di recupero": "Segundos de descanso", "Round": "Rounds", "Meno round": "Menos rounds", "Più round": "Más rounds", "Nota": "Nota", "Es. Schiena dritta, 2 secondi in discesa": "Ej. Espalda recta, 2 segundos al bajar", "Annulla": "Cancelar", "Elimina": "Eliminar", "Salva": "Guardar", "Aggiungi esercizio": "Añadir ejercicio", "+ Nuovo esercizio": "+ Nuevo ejercicio", "Chiudi": "Cerrar", "Fatto": "Listo", "Lunedì": "Lunes", "Martedì": "Martes", "Mercoledì": "Miércoles", "Giovedì": "Jueves", "Venerdì": "Viernes", "Sabato": "Sábado", "Domenica": "Domingo", "Petto": "Pecho", "Tricipiti": "Tríceps", "Dorso": "Espalda", "Bicipiti": "Bíceps", "Gambe": "Piernas", "Spalle": "Hombros", "Abs": "Abdominales", "Attacco": "Ataque", "Difesa": "Defensa", "Footwork": "Juego de pies", "Fisico": "Físico", "Tecnica": "Técnica", "Senza tipo": "Sin tipo", "BOXE": "BOXEO", "Sala pesi": "Sala de pesas", "Ring & sacco": "Ring y saco", "Sincronizzato": "Sincronizado", "Salvataggio…": "Guardando…", "Offline · riprovo": "Sin conexión · reintentando", "Connessione…": "Conectando…", "Esci": "Salir", "Apri il tuo link": "Abre tu enlace", "Usa il link personale che ti ha mandato Nicola": "Usa el enlace personal que te envió Nicola", "Chi si allena oggi?": "¿Quién entrena hoy?", "Inserisci il tuo codice a 4 cifre": "Introduce tu código de 4 cifras", "Accesso…": "Entrando…", "Troppi tentativi. Riprova tra {n} min.": "Demasiados intentos. Vuelve a intentarlo en {n} min.", "Codice non valido · {n} tentativi rimasti": "Código no válido · quedan {n} intentos", "Codice non valido.": "Código no válido.", "Nessuna connessione. Riprova.": "Sin conexión. Inténtalo de nuevo.", "Errore del server. Riprova.": "Error del servidor. Inténtalo de nuevo.", "Sessione scaduta: inserisci di nuovo il codice": "Sesión caducada: vuelve a introducir el código", "Il tuo profilo non esiste più": "Tu perfil ya no existe", "Link copiato": "Enlace copiado", "Copia questo link:": "Copia este enlace:", "Codice per {name}": "Código para {name}", "Scegli 4 cifre: le darai tu a questa persona": "Elige 4 cifras: se las darás tú a esta persona", "Conferma il codice": "Confirma el código", "Ripeti le stesse 4 cifre": "Repite las mismas 4 cifras", "I codici non coincidono": "Los códigos no coinciden", "Creazione del profilo…": "Creando el perfil…", "Profilo di {name} creato": "Perfil de {name} creado", "Questo codice è già usato: sceglierne un altro": "Este código ya está en uso: elige otro", "Esiste già un profilo con questo nome": "Ya existe un perfil con este nombre", "Operazione non riuscita": "No se pudo completar la operación", "Nuovo codice per {name}": "Nuevo código para {name}", "Scegli 4 cifre": "Elige 4 cifras", "Nuovo codice impostato per {name}": "Nuevo código establecido para {name}", "Profilo eliminato": "Perfil eliminado", "Routine settimanale, tecnica, footwork e fisico": "Rutina semanal, técnica, juego de pies y físico", "Routine settimanale, petto, braccia, dorso, gambe, spalle e abs": "Rutina semanal, pecho, brazos, espalda, piernas, hombros y abdominales", "giorni attivi": "días activos", "esercizi": "ejercicios", "esercizio": "ejercicio", "Stai modificando la routine di <b>{name}</b>": "Estás editando la rutina de <b>{name}</b>", "← Torna al tuo profilo": "← Volver a tu perfil", "Apri routine": "Abrir rutina", "Copia link": "Copiar enlace", "Nuovo codice": "Nuevo código", "Conferma": "Confirmar", "Nessun altro profilo ancora.": "Todavía no hay otros perfiles.", "Profili": "Perfiles", "Copia il tuo link": "Copiar tu enlace", "Nome nuovo profilo, es. Marco": "Nombre del nuevo perfil, ej. Marco", "Nome del nuovo profilo": "Nombre del nuevo perfil", "Crea profilo": "Crear perfil", "Routine settimanale": "Rutina semanal", "Lavoro {t}": "Trabajo {t}", "Recuperi {t}": "Descansos {t}", "Recuperi non impostati": "Descansos sin definir", "{n} esercizio senza durata (non conteggiato)": "{n} ejercicio sin duración (no contado)", "{n} esercizi senza durata (non conteggiati)": "{n} ejercicios sin duración (no contados)", "Totale parziale": "Total parcial", "Totale": "Total", "Rip": "Rep", "Tempo": "Tiempo", "Rec": "Desc", "Duplica": "Duplicar", "Duplica esercizio": "Duplicar ejercicio", "Elimina esercizio": "Eliminar ejercicio", "Nessun esercizio · tocca per aggiungere": "Ningún ejercicio · toca para añadir", "Nessun esercizio": "Ningún ejercicio", "parziale": "parcial", "totale": "total", "Durata —": "Duración —", "Apri →": "Abrir →", "Le percentuali mostrano come si divide ogni giornata, in base al numero di esercizi. Tocca un giorno per aprirlo.": "Los porcentajes muestran cómo se reparte cada día según el número de ejercicios. Toca un día para abrirlo.", "Tocca un giorno per vedere i tuoi esercizi. Le percentuali mostrano come si divide la giornata.": "Toca un día para ver tus ejercicios. Los porcentajes muestran cómo se reparte el día.", "Routine preparata per te: puoi consultarla, ma non modificarla.": "Rutina preparada para ti: puedes consultarla, pero no modificarla.", "Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un altro giorno, portalo su uno dei giorni che compaiono in alto.": "Para cambiar el orden, mantén pulsado un ejercicio y arrástralo. Para moverlo a otro día, llévalo a uno de los días que aparecen arriba.", "← Tutti i giorni": "← Todos los días", "+ Aggiungi esercizio": "+ Añadir ejercicio", "Apri un’area per vedere e gestire i suoi esercizi. Queste liste sono condivise: le usi per costruire le routine, e cambiarle qui non modifica le routine già salvate.": "Abre un área para ver y gestionar sus ejercicios. Estas listas son compartidas: las usas para crear las rutinas, y cambiarlas aquí no modifica las rutinas ya guardadas.", "← Tutte le aree": "← Todas las áreas", "Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un’altra area, portalo su una delle aree che compaiono in alto.": "Para cambiar el orden, mantén pulsado un ejercicio y arrástralo. Para moverlo a otra área, llévalo a una de las áreas que aparecen arriba.", "Modifica esercizio": "Editar ejercicio", "Nuovo esercizio": "Nuevo ejercicio", "Scegli un’area per vedere la lista di esercizi.": "Elige un área para ver la lista de ejercicios.", "Questa lista è ancora vuota. Aggiungi esercizi nella scheda {tab}, oppure crea un nuovo esercizio.": "Esta lista todavía está vacía. Añade ejercicios en la pestaña {tab} o crea un ejercicio nuevo.", "Esercizio aggiunto": "Ejercicio añadido", "{n} esercizi aggiunti": "{n} ejercicios añadidos", "Esercizio duplicato": "Ejercicio duplicado", "Esercizio eliminato": "Ejercicio eliminado", "Esercizio aggiornato": "Ejercicio actualizado", "Scrivi un nome": "Escribe un nombre", "Ordine aggiornato": "Orden actualizado", "Spostato in {name}": "Movido a {name}", "App non ancora collegata al database.": "La app aún no está conectada a la base de datos.", "Nessuna connessione a internet.": "Sin conexión a internet."};
+let LANG = 'it';
+try { LANG = localStorage.getItem('forge.lang') || ''; } catch (e) {}
+if (LANG !== 'it' && LANG !== 'es') LANG = /^es\b/i.test(navigator.language || '') ? 'es' : 'it';
+function tr(s, v){ return t(s, v); }
+function t(s, v){
+  let r = (LANG === 'es' && Object.prototype.hasOwnProperty.call(ES, s)) ? ES[s] : s;
+  if (v) r = r.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  return r;
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => (Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)).replace(/[^a-z0-9]/g, '').padEnd(8, '0');
@@ -392,12 +406,39 @@ const initials = n => n.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').
 const COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="3"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 const XICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 const DAYS = [['lun','Lunedì'],['mar','Martedì'],['mer','Mercoledì'],['gio','Giovedì'],['ven','Venerdì'],['sab','Sabato'],['dom','Domenica']];
+const CATS_IT = {}, DAYS_IT = [];
 const CATS = {
   palestra: { label:'GYM', kicker:'Sala pesi', areaTitle:'Lista',
     areas:[['petto','Petto'],['tricipiti','Tricipiti'],['dorso','Dorso'],['bicipiti','Bicipiti'],['gambe','Gambe'],['spalle','Spalle'],['abs','Abs']] },
   boxe: { label:'BOXE', kicker:'Ring & sacco', areaTitle:'Lista',
     areas:[['attacco','Attacco'],['difesa','Difesa'],['footwork','Footwork'],['fisico','Fisico']] }
 };
+
+DAYS.forEach(d => DAYS_IT.push(d[1]));
+for (const [k, C] of Object.entries(CATS)) CATS_IT[k] = { label: C.label, kicker: C.kicker, areaTitle: C.areaTitle, areas: C.areas.map(a => a[1]) };
+function localize(){
+  DAYS.forEach((d, i) => { d[1] = t(DAYS_IT[i]); });
+  for (const [k, C] of Object.entries(CATS)) {
+    const o = CATS_IT[k];
+    C.label = t(o.label); C.kicker = t(o.kicker); C.areaTitle = t(o.areaTitle);
+    C.areas.forEach((a, i) => { a[1] = t(o.areas[i]); });
+  }
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); });
+  document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.ta)); });
+  document.querySelectorAll('.lang [data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+}
+function setLang(l){
+  if (l !== 'it' && l !== 'es') return;
+  LANG = l;
+  try { localStorage.setItem('forge.lang', l); } catch (e) {}
+  localize();
+  setSync(syncState);
+  if (ui.screen === 'pin' && ui.pin) paintPinText();
+  else if (ui.screen === 'home') { renderTop(); renderHome(); }
+  else if (ui.screen === 'disc') { renderTop(); renderDisc(); if (ui.pick) paintPick(); }
+}
 
 /* ---------- server ---------- */
 async function rpc(fn, args, keep){
@@ -484,19 +525,21 @@ function go(s){
   window.scrollTo(0, 0);
 }
 function toast(msg, undo){
-  const t = $('#toast'); t.textContent = msg;
+  const el = $('#toast'); el.textContent = msg;
   if (undo) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'toast-undo'; b.textContent = 'Annulla';
-    b.addEventListener('click', () => { undo(); t.classList.remove('on'); });
-    t.appendChild(b);
+    b.type = 'button'; b.className = 'toast-undo'; b.textContent = t('Annulla');
+    b.addEventListener('click', () => { undo(); el.classList.remove('on'); });
+    el.appendChild(b);
   }
-  t.classList.add('on');
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), undo ? 5000 : 2200);
+  el.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), undo ? 5000 : 2200);
 }
+let syncState = '';
 function setSync(state){
+  syncState = state || '';
   const b = $('#syncBadge'); if (!b) return;
-  const txt = { on: 'Sincronizzato', saving: 'Salvataggio…', err: 'Offline · riprovo', connecting: 'Connessione…' }[state] || '';
+  const txt = t({ on: 'Sincronizzato', saving: 'Salvataggio…', err: 'Offline · riprovo', connecting: 'Connessione…' }[state] || '');
   b.className = 'sync ' + (state === 'on' ? 'on' : state === 'err' ? 'err' : 'busy');
   b.innerHTML = `<i></i><span>${txt}</span>`;
 }
@@ -509,14 +552,18 @@ function conn(msg, bad){
 function renderTop(){
   if (!ui.user) return;
   const me = ui.real || ui.user;
-  $('#userchip').innerHTML = `<span class="avatar">${esc(initials(me.name))}</span><button class="link" data-act="logout">Esci</button>`;
+  $('#userchip').innerHTML = `<span class="avatar">${esc(initials(me.name))}</span><button class="link" data-act="lang" data-l="${LANG === 'es' ? 'it' : 'es'}">${LANG === 'es' ? 'IT' : 'ES'}</button><button class="link" data-act="logout">${t('Esci')}</button>`;
 }
 
 /* ---------- codice ---------- */
-function askPin({ title, sub, err = '', done, cancel }){
-  ui.pin = { buf:'', busy:false, done, cancel };
-  $('#pinTitle').textContent = title;
-  $('#pinSub').textContent = sub;
+function paintPinText(){
+  if (!ui.pin) return;
+  $('#pinTitle').textContent = t(ui.pin.title, ui.pin.v);
+  $('#pinSub').textContent = t(ui.pin.sub, ui.pin.v);
+}
+function askPin({ title, sub, v, err = '', done, cancel }){
+  ui.pin = { buf:'', busy:false, done, cancel, title, sub, v };
+  paintPinText();
   $('#pinErr').textContent = err; $('#pinErr').classList.remove('info');
   paintPin();
   go('pin');
@@ -559,15 +606,15 @@ function showLogin(err){
   askPin({ title:'Chi si allena oggi?', sub:'Inserisci il tuo codice a 4 cifre', err: err || '', done: doLogin });
 }
 async function doLogin(code){
-  pinBusy(true, 'Accesso…');
+  pinBusy(true, t('Accesso…'));
   try {
     const r = await rpc('forge_login', { p_id: PID, p_pin: code });
     if (r && r.ok) { await startSession(r.token); return; }
-    if (r && r.error === 'locked') return pinWrong(`Troppi tentativi. Riprova tra ${Math.max(1, Math.ceil((r.wait || 600) / 60))} min.`);
-    pinWrong(r && r.left != null ? `Codice non valido · ${r.left} tentativi rimasti` : 'Codice non valido.');
+    if (r && r.error === 'locked') return pinWrong(t('Troppi tentativi. Riprova tra {n} min.', { n: Math.max(1, Math.ceil((r.wait || 600) / 60)) }));
+    pinWrong(r && r.left != null ? t('Codice non valido · {n} tentativi rimasti', { n: r.left }) : t('Codice non valido.'));
   } catch (e) {
     sess.token = null;
-    pinWrong(e.offline ? 'Nessuna connessione. Riprova.' : 'Errore del server. Riprova.');
+    pinWrong(e.offline ? t('Nessuna connessione. Riprova.') : t('Errore del server. Riprova.'));
   }
 }
 
@@ -597,7 +644,7 @@ function endSession(){
 }
 function sessionLost(msg){
   endSession();
-  toast(msg || 'Sessione scaduta: inserisci di nuovo il codice');
+  toast(msg || t('Sessione scaduta: inserisci di nuovo il codice'));
 }
 async function logout(){
   const tok = sess.token;
@@ -681,7 +728,7 @@ async function poll(){
   try {
     const st = await rpc('forge_state', { p_token: tok });
     if (tok !== sess.token || g !== sync.gen || sync.pushing || sync.pending) return;
-    if (st.admin && !(st.profiles || []).some(p => p.id === st.me)) { sessionLost('Il tuo profilo non esiste più'); return; }
+    if (st.admin && !(st.profiles || []).some(p => p.id === st.me)) { sessionLost(t('Il tuo profilo non esiste più')); return; }
     if (applyState(st, false)) refreshUI();
     if (!sync.pending && !sync.pushing) setSync('on');
   } catch (e) {
@@ -692,7 +739,7 @@ function tick(){ if (sess.token) poll(); }
 function refreshUI(){
   if (!sess.token) return;
   const me = db.accounts.find(a => a.id === sess.me);
-  if (!me) return sessionLost('Il tuo profilo non esiste più');
+  if (!me) return sessionLost(t('Il tuo profilo non esiste più'));
   if (ui.real) {
     const v = db.accounts.find(a => a.id === ui.user.id);
     if (!v) { ui.user = me; ui.real = null; } else { ui.user = v; ui.real = me; }
@@ -708,45 +755,45 @@ function refreshUI(){
 /* ---------- amministratore: profili ---------- */
 function copyLink(id){
   const url = location.href.split('?')[0] + '?p=' + encodeURIComponent(id);
-  const done = () => toast('Link copiato');
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, () => window.prompt('Copia questo link:', url));
-  else window.prompt('Copia questo link:', url);
+  const done = () => toast(t('Link copiato'));
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, () => window.prompt(t('Copia questo link:'), url));
+  else window.prompt(t('Copia questo link:'), url);
 }
 function startCreate(name){
-  askPin({ title:`Codice per ${name}`, sub:'Scegli 4 cifre: le darai tu a questa persona',
+  askPin({ title:'Codice per {name}', v: { name }, sub:'Scegli 4 cifre: le darai tu a questa persona',
     cancel: showHome,
     done: first => askPin({ title:'Conferma il codice', sub:'Ripeti le stesse 4 cifre', cancel: showHome,
       done: second => {
-        if (second !== first) { toast('I codici non coincidono'); return showHome(); }
+        if (second !== first) { toast(t('I codici non coincidono')); return showHome(); }
         doCreate(name, first);
       } }) });
 }
 async function doCreate(name, code){
-  pinBusy(true, 'Creazione del profilo…');
+  pinBusy(true, t('Creazione del profilo…'));
   try {
     await rpc('forge_create_profile', { p_token: sess.token, p_name: name, p_pin: code });
     await refreshFromServer();
-    showHome(); toast(`Profilo di ${name} creato`);
+    showHome(); toast(t('Profilo di {name} creato', { name }));
   } catch (e) {
     if (isSessionErr(e)) return sessionLost();
     showHome();
-    toast(e.message === 'pin_taken' ? 'Questo codice è già usato: sceglierne un altro' : e.message === 'name_taken' ? 'Esiste già un profilo con questo nome' : 'Operazione non riuscita');
+    toast(t(e.message === 'pin_taken' ? 'Questo codice è già usato: sceglierne un altro' : e.message === 'name_taken' ? 'Esiste già un profilo con questo nome' : 'Operazione non riuscita'));
   }
 }
 function startReset(acc){
-  askPin({ title:`Nuovo codice per ${acc.name}`, sub:'Scegli 4 cifre', cancel: showHome,
+  askPin({ title:'Nuovo codice per {name}', v: { name: acc.name }, sub:'Scegli 4 cifre', cancel: showHome,
     done: first => askPin({ title:'Conferma il codice', sub:'Ripeti le stesse 4 cifre', cancel: showHome,
       done: async second => {
-        if (second !== first) { toast('I codici non coincidono'); return showHome(); }
-        pinBusy(true, 'Salvataggio…');
+        if (second !== first) { toast(t('I codici non coincidono')); return showHome(); }
+        pinBusy(true, t('Salvataggio…'));
         try {
           await rpc('forge_set_pin', { p_token: sess.token, p_uid: acc.id, p_pin: first });
           await refreshFromServer();
-          showHome(); toast(`Nuovo codice impostato per ${acc.name}`);
+          showHome(); toast(t('Nuovo codice impostato per {name}', { name: acc.name }));
         } catch (e) {
           if (isSessionErr(e)) return sessionLost();
           showHome();
-          toast(e.message === 'pin_taken' ? 'Questo codice è già usato: sceglierne un altro' : 'Operazione non riuscita');
+          toast(t(e.message === 'pin_taken' ? 'Questo codice è già usato: sceglierne un altro' : 'Operazione non riuscita'));
         }
       } }) });
 }
@@ -756,8 +803,8 @@ async function adminDeleteProfile(id){
     await rpc('forge_delete_profile', { p_token: sess.token, p_uid: id });
     await refreshFromServer();
     if (ui.user && ui.user.id === id) { ui.user = db.accounts.find(a => a.id === sess.me); ui.real = null; }
-    renderHome(); toast('Profilo eliminato');
-  } catch (e) { if (isSessionErr(e)) sessionLost(); else toast('Operazione non riuscita'); }
+    renderHome(); toast(t('Profilo eliminato'));
+  } catch (e) { if (isSessionErr(e)) sessionLost(); else toast(t('Operazione non riuscita')); }
 }
 
 /* ---------- home ---------- */
@@ -774,14 +821,14 @@ function countKind(kind){
 }
 function tileHTML(kind){
   const c = countKind(kind), C = CATS[kind];
-  const desc = kind === 'boxe' ? 'Routine settimanale, tecnica, footwork e fisico' : 'Routine settimanale, petto, braccia, dorso, gambe, spalle e abs';
+  const desc = t(kind === 'boxe' ? 'Routine settimanale, tecnica, footwork e fisico' : 'Routine settimanale, petto, braccia, dorso, gambe, spalle e abs');
   return `<button class="tile ${kind}" data-act="open" data-kind="${kind}">
     <span class="arrow">↗</span>
     <span class="k">${kind === 'boxe' ? '01 — Ring' : '02 — Sala'}</span>
     <span><h2>${C.label}</h2><span class="sub" style="display:block;margin-top:12px">${desc}</span></span>
     <span class="stats">
-      <span class="stat"><b>${c.days}</b><span>giorni attivi</span></span>
-      <span class="stat"><b>${c.total}</b><span>esercizi</span></span>
+      <span class="stat"><b>${c.days}</b><span>${t('giorni attivi')}</span></span>
+      <span class="stat"><b>${c.total}</b><span>${t('esercizi')}</span></span>
     </span>
   </button>`;
 }
@@ -792,15 +839,15 @@ function renderHome(){
 }
 function profPanelHTML(){
   if (!sess.admin) return '';
-  if (ui.real) return `<div class="prof-bar"><span>Stai modificando la routine di <b>${esc(ui.user.name)}</b></span><button class="btn btn-sm" data-act="viewBack">← Torna al tuo profilo</button></div>`;
+  if (ui.real) return `<div class="prof-bar"><span>${t('Stai modificando la routine di <b>{name}</b>', { name: esc(ui.user.name) })}</span><button class="btn btn-sm" data-act="viewBack">${t('← Torna al tuo profilo')}</button></div>`;
   const others = db.accounts.filter(a => a.id !== sess.me);
   const rows = others.length
-    ? others.map(a => `<div class="prof-row"><span class="avatar">${esc(initials(a.name))}</span><span class="pn">${esc(a.name)}</span><span class="spacer"></span><button class="btn btn-sm" data-act="viewAs" data-id="${esc(a.id)}">Apri routine</button><button class="btn btn-sm" data-act="copyLink" data-id="${esc(a.id)}">Copia link</button><button class="btn btn-sm" data-act="resetPin" data-id="${esc(a.id)}">Nuovo codice</button><button class="btn btn-sm btn-danger" data-act="delProfile" data-id="${esc(a.id)}">${ui.confirmProf === a.id ? 'Conferma' : 'Elimina'}</button></div>`).join('')
-    : '<p class="sub">Nessun altro profilo ancora.</p>';
-  return `<div class="prof-panel"><p class="kicker">Profili</p><div class="actions"><button class="btn btn-sm" data-act="copyLink" data-id="${esc(sess.me)}">Copia il tuo link</button></div>${rows}
+    ? others.map(a => `<div class="prof-row"><span class="avatar">${esc(initials(a.name))}</span><span class="pn">${esc(a.name)}</span><span class="spacer"></span><button class="btn btn-sm" data-act="viewAs" data-id="${esc(a.id)}">${t('Apri routine')}</button><button class="btn btn-sm" data-act="copyLink" data-id="${esc(a.id)}">${t('Copia link')}</button><button class="btn btn-sm" data-act="resetPin" data-id="${esc(a.id)}">${t('Nuovo codice')}</button><button class="btn btn-sm btn-danger" data-act="delProfile" data-id="${esc(a.id)}">${t(ui.confirmProf === a.id ? 'Conferma' : 'Elimina')}</button></div>`).join('')
+    : `<p class="sub">${t('Nessun altro profilo ancora.')}</p>`;
+  return `<div class="prof-panel"><p class="kicker">${t('Profili')}</p><div class="actions"><button class="btn btn-sm" data-act="copyLink" data-id="${esc(sess.me)}">${t('Copia il tuo link')}</button></div>${rows}
     <form id="newProf" class="np" autocomplete="off">
-      <input id="npName" maxlength="24" placeholder="Nome nuovo profilo, es. Marco" aria-label="Nome del nuovo profilo" />
-      <button class="btn btn-primary" type="submit">Crea profilo</button>
+      <input id="npName" maxlength="24" placeholder="${t('Nome nuovo profilo, es. Marco')}" aria-label="${t('Nome del nuovo profilo')}" />
+      <button class="btn btn-primary" type="submit">${t('Crea profilo')}</button>
     </form></div>`;
 }
 
@@ -817,7 +864,7 @@ function renderDisc(){
   $('#discKicker').textContent = [C.kicker, ui.user.id !== sess.me ? ui.user.name : ''].filter(Boolean).join(' · ');
   $('#discKicker').style.display = $('#discKicker').textContent ? '' : 'none';
   $('#discTitle').textContent = C.label;
-  const tabs = full ? [['week','Routine settimanale'],['areas',C.areaTitle]] : [['week','Routine settimanale']];
+  const tabs = full ? [['week',t('Routine settimanale')],['areas',C.areaTitle]] : [['week',t('Routine settimanale')]];
   $('#discTabs').innerHTML = tabs.map(([t, l]) => `<button class="${ui.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${esc(l)}</button>`).join('');
   const d = userData(ui.user.id)[ui.kind];
   $('#discBody').innerHTML = ui.tab === 'week' ? weekHTML(d) : (ui.areaKey ? areaDetailHTML(d) : areasHTML(d));
@@ -844,11 +891,11 @@ function dayTotalHTML(list){
   const t = dayTime(list);
   if (!t.total) return '';
   const parts = [];
-  if (t.work) parts.push(`Lavoro ${fmtTotal(t.work)}`);
-  parts.push(t.rest ? `Recuperi ${fmtTotal(t.rest)}` : 'Recuperi non impostati');
-  const note = t.noDur ? `<div class="dt-sub">${t.noDur} ${t.noDur === 1 ? 'esercizio senza durata (non conteggiato)' : 'esercizi senza durata (non conteggiati)'}</div>` : '';
+  if (t.work) parts.push(tr('Lavoro {t}', { t: fmtTotal(t.work) }));
+  parts.push(t.rest ? tr('Recuperi {t}', { t: fmtTotal(t.rest) }) : tr('Recuperi non impostati'));
+  const note = t.noDur ? `<div class="dt-sub">${tr(t.noDur === 1 ? '{n} esercizio senza durata (non conteggiato)' : '{n} esercizi senza durata (non conteggiati)', { n: t.noDur })}</div>` : '';
   return `<div class="day-total">
-    <div class="dt-row"><span class="dt-label">${t.noDur ? 'Totale parziale' : 'Totale'}</span><span class="dt-val">${fmtTotal(t.total)}</span></div>
+    <div class="dt-row"><span class="dt-label">${tr(t.noDur ? 'Totale parziale' : 'Totale')}</span><span class="dt-val">${fmtTotal(t.total)}</span></div>
     <div class="dt-sub">${parts.join(' + ')}</div>
     ${note}
   </div>`;
@@ -866,9 +913,9 @@ function fmtRest(s){
 }
 function measureHTML(ex){
   const out = [];
-  if (ex.reps) out.push(`<span class="pill reps">Rip ${esc(ex.reps)}</span>`);
-  if (ex.dur) out.push(`<span class="pill reps">Tempo ${fmtDur(ex.dur)}</span>`);
-  return out.length ? out.join('') : '<span class="pill reps">Rip —</span>';
+  if (ex.reps) out.push(`<span class="pill reps">${t('Rip')} ${esc(ex.reps)}</span>`);
+  if (ex.dur) out.push(`<span class="pill reps">${t('Tempo')} ${fmtDur(ex.dur)}</span>`);
+  return out.length ? out.join('') : `<span class="pill reps">${t('Rip')} —</span>`;
 }
 function exHTML(ex, scope, key, o = {}){
   const tagOk = o.tag && CATS[ui.kind].areas.some(a => a[0] === o.tag);
@@ -877,15 +924,15 @@ function exHTML(ex, scope, key, o = {}){
     <span class="txt">
       <span class="n">${dot}<span class="nt">${esc(ex.name)}</span></span>
       <span class="meta">
-        ${ex.rounds ? `<span class="pill rnd">Round ${esc(ex.rounds)}</span>` : ''}${measureHTML(ex)}
-        <span class="pill rest">Rec ${fmtRest(ex.rest)}</span>
+        ${ex.rounds ? `<span class="pill rnd">${t('Round')} ${esc(ex.rounds)}</span>` : ''}${measureHTML(ex)}
+        <span class="pill rest">${t('Rec')} ${fmtRest(ex.rest)}</span>
       </span>
       ${ex.note ? `<span class="note">${esc(ex.note)}</span>` : ''}
     </span>
     </button>
     ${o.ro ? '' : `<span class="tools">
-      <button type="button" class="tool" data-act="dup" data-scope="${scope}" data-key="${key}" data-id="${esc(ex.id)}" aria-label="Duplica esercizio" title="Duplica">${COPY}</button>
-      <button type="button" class="tool x" data-act="del" data-scope="${scope}" data-key="${key}" data-id="${esc(ex.id)}" aria-label="Elimina esercizio" title="Elimina">${XICON}</button>
+      <button type="button" class="tool" data-act="dup" data-scope="${scope}" data-key="${key}" data-id="${esc(ex.id)}" aria-label="${t('Duplica esercizio')}" title="${t('Duplica')}">${COPY}</button>
+      <button type="button" class="tool x" data-act="del" data-scope="${scope}" data-key="${key}" data-id="${esc(ex.id)}" aria-label="${t('Elimina esercizio')}" title="${t('Elimina')}">${XICON}</button>
     </span>`}
   </div>`;
 }
@@ -900,7 +947,7 @@ function pcts(counts){
 function mixHTML(list){
   const cats = CATS[ui.kind].areas.map(([k, l]) => ({ k, l, n: list.filter(ex => ex.tag === k).length }));
   const other = list.length - cats.reduce((a, c) => a + c.n, 0);
-  if (other > 0) cats.push({ k: 'altro', l: 'Senza tipo', n: other });
+  if (other > 0) cats.push({ k: 'altro', l: t('Senza tipo'), n: other });
   const p = pcts(cats.map(c => c.n));
   const bar = cats.filter(c => c.n).map(c => `<i class="t-${c.k}" style="flex:${c.n}"></i>`).join('');
   return `<span class="cbar">${bar}</span>
@@ -909,56 +956,56 @@ function mixHTML(list){
 function weekHTML(d){
   if (ui.dayKey) return dayDetailHTML(d);
   const cards = DAYS.map(([k, label]) => {
-    const list = d.week[k], t = dayTime(list);
-    const emptyTxt = sess.admin ? 'Nessun esercizio · tocca per aggiungere' : 'Nessun esercizio';
+    const list = d.week[k], tm = dayTime(list);
+    const emptyTxt = t(sess.admin ? 'Nessun esercizio · tocca per aggiungere' : 'Nessun esercizio');
     return `<button class="dcard" data-act="openDay" data-key="${k}">
-      <span class="dh"><span class="dname">${label}</span><span class="badge">${list.length} ${list.length === 1 ? 'esercizio' : 'esercizi'}</span></span>
+      <span class="dh"><span class="dname">${label}</span><span class="badge">${list.length} ${t(list.length === 1 ? 'esercizio' : 'esercizi')}</span></span>
       ${list.length ? mixHTML(list) : `<span class="empty">${emptyTxt}</span>`}
-      <span class="dfoot"><span>${t.total ? `<b>${fmtTotal(t.total)}</b> <em>${t.noDur ? 'parziale' : 'totale'}</em>` : '<em>Durata —</em>'}</span><span class="go">Apri →</span></span>
+      <span class="dfoot"><span>${tm.total ? `<b>${fmtTotal(tm.total)}</b> <em>${tr(tm.noDur ? 'parziale' : 'totale')}</em>` : `<em>${tr('Durata —')}</em>`}</span><span class="go">${t('Apri →')}</span></span>
     </button>`;
   }).join('');
-  const intro = sess.admin
+  const intro = t(sess.admin
     ? 'Le percentuali mostrano come si divide ogni giornata, in base al numero di esercizi. Tocca un giorno per aprirlo.'
-    : 'Tocca un giorno per vedere i tuoi esercizi. Le percentuali mostrano come si divide la giornata.';
+    : 'Tocca un giorno per vedere i tuoi esercizi. Le percentuali mostrano come si divide la giornata.');
   return `<p class="sub" style="margin-bottom:16px">${intro}</p><div class="dgrid">${cards}</div>`;
 }
 function dayDetailHTML(d){
   const k = ui.dayKey, day = DAYS.find(x => x[0] === k);
   const list = d.week[k] || [];
   const ro = !sess.admin;
-  const hint = ro
+  const hint = t(ro
     ? 'Routine preparata per te: puoi consultarla, ma non modificarla.'
-    : 'Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un altro giorno, portalo su uno dei giorni che compaiono in alto.';
-  return `<button class="link" data-act="backList">← Tutti i giorni</button>
+    : 'Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un altro giorno, portalo su uno dei giorni che compaiono in alto.');
+  return `<button class="link" data-act="backList">${t('← Tutti i giorni')}</button>
     <h2 class="dtitle">${day ? day[1] : esc(k)}</h2>
     <section class="dpanel" data-day="${k}">
       ${list.length ? mixHTML(list) : ''}
-      ${list.length ? list.map(ex => exHTML(ex, 'week', k, { tag: ex.tag, ro })).join('') : '<div class="empty">Nessun esercizio</div>'}
-      ${sess.admin ? '<button class="add" data-act="add" data-scope="week" data-key="' + k + '">+ Aggiungi esercizio</button>' : ''}
+      ${list.length ? list.map(ex => exHTML(ex, 'week', k, { tag: ex.tag, ro })).join('') : `<div class="empty">${t('Nessun esercizio')}</div>`}
+      ${sess.admin ? '<button class="add" data-act="add" data-scope="week" data-key="' + k + '">' + t('+ Aggiungi esercizio') + '</button>' : ''}
       ${dayTotalHTML(list)}
     </section>
     <p class="sub dhint">${hint}</p>`;
 }
 function areasHTML(d){
-  const note = `<p class="sub" style="margin-bottom:16px">Apri un’area per vedere e gestire i suoi esercizi. Queste liste sono condivise: le usi per costruire le routine, e cambiarle qui non modifica le routine già salvate.</p>`;
+  const note = `<p class="sub" style="margin-bottom:16px">${t('Apri un’area per vedere e gestire i suoi esercizi. Queste liste sono condivise: le usi per costruire le routine, e cambiarle qui non modifica le routine già salvate.')}</p>`;
   return note + `<div class="dgrid dgrid2">${CATS[ui.kind].areas.map(([k, label]) => {
     const n = d.areas[k].length;
     return `<button class="dcard" data-act="openArea" data-key="${k}">
-      <span class="dh"><span>${k === 'attacco' || k === 'difesa' ? '<span class="area-note">Tecnica</span>' : ''}<span class="dname"><i class="tag-dot t-${k}"></i>${esc(label)}</span></span><span class="badge">${n}</span></span>
-      <span class="dfoot"><span>${n ? `<b>${n}</b> <em>${n === 1 ? 'esercizio' : 'esercizi'}</em>` : '<em>Nessun esercizio</em>'}</span><span class="go">Apri →</span></span>
+      <span class="dh"><span>${k === 'attacco' || k === 'difesa' ? `<span class="area-note">${t('Tecnica')}</span>` : ''}<span class="dname"><i class="tag-dot t-${k}"></i>${esc(label)}</span></span><span class="badge">${n}</span></span>
+      <span class="dfoot"><span>${n ? `<b>${n}</b> <em>${t(n === 1 ? 'esercizio' : 'esercizi')}</em>` : `<em>${t('Nessun esercizio')}</em>`}</span><span class="go">${t('Apri →')}</span></span>
     </button>`;
   }).join('')}</div>`;
 }
 function areaDetailHTML(d){
   const k = ui.areaKey, a = CATS[ui.kind].areas.find(x => x[0] === k);
   const list = d.areas[k] || [];
-  return `<button class="link" data-act="backList">← Tutte le aree</button>
+  return `<button class="link" data-act="backList">${t('← Tutte le aree')}</button>
     <h2 class="dtitle"><i class="tag-dot t-${k}"></i>${esc(a ? a[1] : k)}</h2>
     <section class="dpanel" data-area="${k}">
-      ${list.length ? list.map(ex => exHTML(ex, 'area', k, {})).join('') : '<div class="empty">Nessun esercizio</div>'}
-      <button class="add" data-act="add" data-scope="area" data-key="${k}">+ Aggiungi esercizio</button>
+      ${list.length ? list.map(ex => exHTML(ex, 'area', k, {})).join('') : `<div class="empty">${t('Nessun esercizio')}</div>`}
+      <button class="add" data-act="add" data-scope="area" data-key="${k}">${t('+ Aggiungi esercizio')}</button>
     </section>
-    <p class="sub dhint">Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un’altra area, portalo su una delle aree che compaiono in alto.</p>`;
+    <p class="sub dhint">${t('Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un’altra area, portalo su una delle aree che compaiono in alto.')}</p>`;
 }
 
 /* ---------- finestra esercizio (solo amministratore) ---------- */
@@ -980,7 +1027,7 @@ function openModal(scope, key, id){
   if (id && !ex) return;
   ui.modal = { scope, key, id: ex ? ex.id : null, tag: scope === 'area' ? key : (ex ? (ex.tag || '') : CATS[ui.kind].areas[0][0]) };
   $('#mSub').textContent = scopeLabel(scope, key);
-  $('#mTitle').textContent = ex ? 'Modifica esercizio' : 'Nuovo esercizio';
+  $('#mTitle').textContent = t(ex ? 'Modifica esercizio' : 'Nuovo esercizio');
   $('#fName').value = ex ? ex.name : '';
   $('#fReps').value = ex ? (ex.reps || '') : '';
   $('#fMin').value = ex && ex.dur ? Math.floor(ex.dur / 60) : '';
@@ -990,7 +1037,7 @@ function openModal(scope, key, id){
   $('#fRestMin').value = ex && ex.rest >= 60 ? Math.floor(ex.rest / 60) : '';
   $('#fRestSec').value = ex && ex.rest && ex.rest % 60 ? ex.rest % 60 : '';
   $('#mDelete').style.display = ex ? '' : 'none';
-  $('#tagField label').textContent = ui.kind === 'boxe' ? 'Tipo di allenamento' : 'Parte del corpo';
+  $('#tagField label').textContent = t(ui.kind === 'boxe' ? 'Tipo di allenamento' : 'Parte del corpo');
   $('#tagChips').innerHTML = CATS[ui.kind].areas.map(([k, l]) => `<button type="button" class="chip t-${k}" data-act="tag" data-tag="${k}"><i class="tag-dot"></i>${esc(l)}</button>`).join('');
   paintChips();
   $('#overlay').classList.add('on');
@@ -1020,13 +1067,13 @@ function paintPick(){
   if (p.area) p.lib = libraryFor(p.area);
   document.querySelectorAll('#pickAreas .chip').forEach(c => c.classList.toggle('on', c.dataset.area === p.area));
   const n = Object.values(p.added).reduce((a, b) => a + b, 0);
-  $('#pickDone').textContent = n ? 'Fatto' : 'Chiudi';
+  $('#pickDone').textContent = t(n ? 'Fatto' : 'Chiudi');
   const box = $('#pickList');
-  if (!p.area) { box.innerHTML = `<div class="pick-hint">Scegli un’area per vedere la lista di esercizi.</div>`; return; }
-  if (!p.lib.length) { box.innerHTML = `<div class="pick-hint">Questa lista è ancora vuota. Aggiungi esercizi nella scheda ${esc(CATS[ui.kind].areaTitle)}, oppure crea un nuovo esercizio.</div>`; return; }
+  if (!p.area) { box.innerHTML = `<div class="pick-hint">${t('Scegli un’area per vedere la lista di esercizi.')}</div>`; return; }
+  if (!p.lib.length) { box.innerHTML = `<div class="pick-hint">${t('Questa lista è ancora vuota. Aggiungi esercizi nella scheda {tab}, oppure crea un nuovo esercizio.', { tab: esc(CATS[ui.kind].areaTitle) })}</div>`; return; }
   const st = box.scrollTop;
   box.innerHTML = p.lib.map((ex, i) => `<button type="button" class="pick-row" data-act="pickAdd" data-i="${i}">
-    <span class="txt"><span class="n">${esc(ex.name)}</span><span class="meta">${ex.rounds ? `<span class="pill rnd">Round ${esc(ex.rounds)}</span>` : ''}${measureHTML(ex)}<span class="pill rest">Rec ${fmtRest(ex.rest)}</span></span></span>
+    <span class="txt"><span class="n">${esc(ex.name)}</span><span class="meta">${ex.rounds ? `<span class="pill rnd">${t('Round')} ${esc(ex.rounds)}</span>` : ''}${measureHTML(ex)}<span class="pill rest">${t('Rec')} ${fmtRest(ex.rest)}</span></span></span>
     ${p.added[i] ? `<span class="pick-plus done">✓ ${p.added[i]}</span>` : `<span class="pick-plus">+</span>`}
   </button>`).join('');
   box.scrollTop = st;
@@ -1048,7 +1095,7 @@ function closePick(){
   const p = ui.pick;
   const n = p ? Object.values(p.added).reduce((a, b) => a + b, 0) : 0;
   $('#pickOverlay').classList.remove('on'); ui.pick = null;
-  if (n) toast(n === 1 ? 'Esercizio aggiunto' : `${n} esercizi aggiunti`);
+  if (n) toast(n === 1 ? t('Esercizio aggiunto') : t('{n} esercizi aggiunti', { n }));
 }
 function pickNew(){
   const p = ui.pick; if (!p) return;
@@ -1067,7 +1114,7 @@ function dupEx(scope, key, id){
   const i = list ? list.findIndex(x => x.id === id) : -1;
   if (i < 0) return;
   list.splice(i + 1, 0, { ...list[i], id: uid() });
-  persist(); renderDisc(); toast('Esercizio duplicato');
+  persist(); renderDisc(); toast(t('Esercizio duplicato'));
 }
 function removeEx(scope, key, id){
   if (!sess.admin) return;
@@ -1076,7 +1123,7 @@ function removeEx(scope, key, id){
   if (i < 0) return;
   const item = list.splice(i, 1)[0];
   persist(); renderDisc();
-  toast('Esercizio eliminato', () => {
+  toast(t('Esercizio eliminato'), () => {
     const l = listFor(scope, key);
     l.splice(Math.min(i, l.length), 0, item);
     persist();
@@ -1088,7 +1135,7 @@ function deleteEx(){
   const list = listFor(m.scope, m.key);
   const i = list.findIndex(x => x.id === m.id);
   if (i > -1) list.splice(i, 1);
-  persist(); closeModal(); renderDisc(); toast('Esercizio eliminato');
+  persist(); closeModal(); renderDisc(); toast(t('Esercizio eliminato'));
 }
 $('#exForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -1113,7 +1160,7 @@ $('#exForm').addEventListener('submit', e => {
     userData(ui.user.id)[ui.kind].areas[m.tag].push(item);
   } else if (i > -1) list[i] = item; else list.push(item);
   persist(); closeModal(); renderDisc();
-  toast(m.id ? 'Esercizio aggiornato' : 'Esercizio aggiunto');
+  toast(t(m.id ? 'Esercizio aggiornato' : 'Esercizio aggiunto'));
 });
 $('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeModal(); });
 $('#pickOverlay').addEventListener('click', e => { if (e.target.id === 'pickOverlay') closePick(); });
@@ -1123,8 +1170,8 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   if (!sess.admin) return;
   const name = $('#npName').value.trim();
-  if (!name) { toast('Scrivi un nome'); return; }
-  if (db.accounts.some(a => a.name.toLowerCase() === name.toLowerCase())) { toast('Esiste già un profilo con questo nome'); return; }
+  if (!name) { toast(t('Scrivi un nome')); return; }
+  if (db.accounts.some(a => a.name.toLowerCase() === name.toLowerCase())) { toast(t('Esiste già un profilo con questo nome')); return; }
   startCreate(name);
 });
 
@@ -1163,6 +1210,7 @@ document.addEventListener('click', e => {
     case 'del': removeEx(el.dataset.scope, el.dataset.key, el.dataset.id); break;
     case 'tag': if (ui.modal) { ui.modal.tag = el.dataset.tag; paintChips(); } break;
     case 'mDelete': deleteEx(); break;
+    case 'lang': setLang(el.dataset.l); break;
     case 'copyLink': copyLink(el.dataset.id); break;
     case 'logout': logout(); break;
     case 'viewAs': { const a = db.accounts.find(x => x.id === el.dataset.id); if (a && sess.admin && !ui.real) { ui.real = db.accounts.find(x => x.id === sess.me); ui.user = a; userData(a.id); showHome(); } break; }
@@ -1276,7 +1324,7 @@ function moveExercise(src, to, idx){
   persist(); renderDisc();
   const pool = to.scope === 'week' ? DAYS : CATS[ui.kind].areas;
   const hit = pool.find(p => p[0] === to.key);
-  toast(from === dest ? 'Ordine aggiornato' : `Spostato in ${hit ? hit[1] : ''}`, () => {
+  toast(from === dest ? t('Ordine aggiornato') : t('Spostato in {name}', { name: hit ? hit[1] : '' }), () => {
     const dd = userData(ui.user.id)[ui.kind];
     const pickL = (scope, key) => scope === 'week' ? dd.week[key] : dd.areas[key];
     const f2 = pickL(src.scope, src.key), t2 = pickL(to.scope, to.key);
@@ -1338,13 +1386,14 @@ window.addEventListener('online', tick);
 
 async function loadRetry(){ conn(''); boot(); }
 async function boot(){
-  if (!CONFIGURED) { showLogin(); conn('App non ancora collegata al database.', true); return; }
+  localize();
+  if (!CONFIGURED) { showLogin(); conn(t('App non ancora collegata al database.'), true); return; }
   let saved = null;
   try { saved = sessionStorage.getItem(SKEY); } catch (e) {}
   if (saved) {
     try { await startSession(saved); return; }
     catch (e) {
-      if (e.offline) { showLogin('Nessuna connessione. Riprova.'); conn('Nessuna connessione a internet.', true); return; }
+      if (e.offline) { showLogin(t('Nessuna connessione. Riprova.')); conn(t('Nessuna connessione a internet.'), true); return; }
       try { sessionStorage.removeItem(SKEY); } catch (er) {}
     }
   }
