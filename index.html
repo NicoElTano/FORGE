@@ -824,7 +824,7 @@ function tileHTML(kind){
   const desc = t(kind === 'boxe' ? 'Routine settimanale, tecnica, footwork e fisico' : 'Routine settimanale, petto, braccia, dorso, gambe, spalle e abs');
   return `<button class="tile ${kind}" data-act="open" data-kind="${kind}">
     <span class="arrow">↗</span>
-    <span class="k">${kind === 'boxe' ? '01 — Ring' : '02 — Sala'}</span>
+    <span class="k">${kind === 'boxe' ? '01' : '02'} — ${esc(C.kicker)}</span>
     <span><h2>${C.label}</h2><span class="sub" style="display:block;margin-top:12px">${desc}</span></span>
     <span class="stats">
       <span class="stat"><b>${c.days}</b><span>${t('giorni attivi')}</span></span>
