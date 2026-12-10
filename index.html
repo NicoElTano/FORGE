@@ -774,7 +774,7 @@ function countKind(kind){
 }
 function tileHTML(kind){
   const c = countKind(kind), C = CATS[kind];
-  const desc = kind === 'boxe' ? 'Routine settimanale, tecnica, footwork e fisico' : 'Routine settimanale, petto, dorso, gambe e spalle';
+  const desc = kind === 'boxe' ? 'Routine settimanale, tecnica, footwork e fisico' : 'Routine settimanale, petto, braccia, dorso, gambe, spalle e abs';
   return `<button class="tile ${kind}" data-act="open" data-kind="${kind}">
     <span class="arrow">↗</span>
     <span class="k">${kind === 'boxe' ? '01' : '02'}</span>
