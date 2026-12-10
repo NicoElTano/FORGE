@@ -819,7 +819,7 @@ function renderDisc(){
   const tabs = full ? [['week','Routine settimanale'],['areas',C.areaTitle]] : [['week','Routine settimanale']];
   $('#discTabs').innerHTML = tabs.map(([t, l]) => `<button class="${ui.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${esc(l)}</button>`).join('');
   const d = userData(ui.user.id)[ui.kind];
-  $('#discBody').innerHTML = ui.tab === 'week' ? weekHTML(d) : areasHTML(d);
+  $('#discBody').innerHTML = ui.tab === 'week' ? weekHTML(d) : (ui.areaKey ? areaDetailHTML(d) : areasHTML(d));
 }
 function fmtTotal(s){
   if (s < 60) return `${s} s`;
