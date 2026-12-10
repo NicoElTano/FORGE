@@ -393,9 +393,9 @@ const COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke
 const XICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 const DAYS = [['lun','Lunedì'],['mar','Martedì'],['mer','Mercoledì'],['gio','Giovedì'],['ven','Venerdì'],['sab','Sabato'],['dom','Domenica']];
 const CATS = {
-  palestra: { label:'GYM', kicker:'', areaTitle:'Lista',
+  palestra: { label:'GYM', kicker:'Sala pesi', areaTitle:'Lista',
     areas:[['petto','Petto'],['tricipiti','Tricipiti'],['dorso','Dorso'],['bicipiti','Bicipiti'],['gambe','Gambe'],['spalle','Spalle'],['abs','Abs']] },
-  boxe: { label:'BOXE', kicker:'', areaTitle:'Lista',
+  boxe: { label:'BOXE', kicker:'Ring & sacco', areaTitle:'Lista',
     areas:[['attacco','Attacco'],['difesa','Difesa'],['footwork','Footwork'],['fisico','Fisico']] }
 };
 
@@ -777,7 +777,7 @@ function tileHTML(kind){
   const desc = kind === 'boxe' ? 'Routine settimanale, tecnica, footwork e fisico' : 'Routine settimanale, petto, braccia, dorso, gambe, spalle e abs';
   return `<button class="tile ${kind}" data-act="open" data-kind="${kind}">
     <span class="arrow">↗</span>
-    <span class="k">${kind === 'boxe' ? '01' : '02'}</span>
+    <span class="k">${kind === 'boxe' ? '01 — Ring' : '02 — Sala'}</span>
     <span><h2>${C.label}</h2><span class="sub" style="display:block;margin-top:12px">${desc}</span></span>
     <span class="stats">
       <span class="stat"><b>${c.days}</b><span>giorni attivi</span></span>
