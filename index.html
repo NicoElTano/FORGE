@@ -557,7 +557,7 @@ function conn(msg, bad){
 function renderTop(){
   if (!ui.user) return;
   const me = ui.real || ui.user;
-  $('#userchip').innerHTML = `<span class="avatar">${esc(initials(me.name))}</span><button class="flag sm ${LANG === 'es' ? 'it' : 'es'}" data-act="lang" data-l="${LANG === 'es' ? 'it' : 'es'}" aria-label="${LANG === 'es' ? 'Italiano' : 'Español'}">${LANG === 'es' ? 'IT' : 'ES'}</button><button class="link" data-act="logout">${t('Esci')}</button>`;
+  $('#userchip').innerHTML = `<span class="avatar">${esc(initials(me.name))}</span><button class="link" data-act="lang" data-l="${LANG === 'es' ? 'it' : 'es'}" aria-label="${LANG === 'es' ? 'Italiano' : 'Español'}">${LANG === 'es' ? 'IT' : 'ES'}</button><button class="link" data-act="logout">${t('Esci')}</button>`;
 }
 
 /* ---------- codice ---------- */
