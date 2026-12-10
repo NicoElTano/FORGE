@@ -124,6 +124,9 @@ body.palestra input:focus,body.palestra textarea:focus{box-shadow:0 0 0 4px rgba
 .t-gambe{--tc:var(--pink)}
 .t-spalle{--tc:var(--white)}
 .t-altro{--tc:#5B6178}
+.t-tricipiti{--tc:var(--pink)}
+.t-bicipiti{--tc:var(--aqua)}
+.t-abs{--tc:var(--violet-soft)}
 .tag-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--tc);box-shadow:0 0 10px var(--tc)}
 .chips{display:flex;gap:10px}
 .chip{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--bg);color:var(--muted);font-weight:600;font-size:14px;transition:all .2s}
@@ -391,7 +394,7 @@ const XICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
 const DAYS = [['lun','Lunedì'],['mar','Martedì'],['mer','Mercoledì'],['gio','Giovedì'],['ven','Venerdì'],['sab','Sabato'],['dom','Domenica']];
 const CATS = {
   palestra: { label:'Palestra', kicker:'Sala pesi', areaTitle:'Esercizi per parte',
-    areas:[['petto','Petto & Tricipiti'],['dorso','Dorso & Bicipiti'],['gambe','Gambe'],['spalle','Spalle']] },
+    areas:[['petto','Petto'],['tricipiti','Tricipiti'],['dorso','Dorso'],['bicipiti','Bicipiti'],['gambe','Gambe'],['spalle','Spalle'],['abs','Abs']] },
   boxe: { label:'Boxe', kicker:'Ring & sacco', areaTitle:'Esercizi per area',
     areas:[['attacco','Attacco'],['difesa','Difesa'],['footwork','Footwork'],['fisico','Fisico']] }
 };
