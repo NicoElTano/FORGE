@@ -381,6 +381,7 @@ body.dragging *{cursor:grabbing!important}
 const CFG = { url: 'https://bwilqeevnwxgeviqntax.supabase.co', key: 'sb_publishable_CIsWzgASt8xTh9J37UDsXQ_n6528XSh' };
 const CONFIGURED = /^https?:\/\/[^_]/.test(CFG.url) && CFG.key.length > 20 && CFG.key.indexOf('__') !== 0;
 
+const PID = new URLSearchParams(location.search).get('p') || '';
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => (Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)).replace(/[^a-z0-9]/g, '').padEnd(8, '0');
@@ -547,12 +548,17 @@ function pinWrong(msg){
   $('#pinErr').textContent = msg;
 }
 function showLogin(err){
+  if (!PID) {
+    askPin({ title:'Apri il tuo link', sub:'Usa il link personale che ti ha mandato Nicola', err: '', done: () => {} });
+    ui.pin.busy = true;
+    return;
+  }
   askPin({ title:'Chi si allena oggi?', sub:'Inserisci il tuo codice a 4 cifre', err: err || '', done: doLogin });
 }
 async function doLogin(code){
   pinBusy(true, 'Accesso…');
   try {
-    const r = await rpc('forge_login', { p_pin: code });
+    const r = await rpc('forge_login', { p_id: PID, p_pin: code });
     if (r && r.ok) { await startSession(r.token); return; }
     if (r && r.error === 'locked') return pinWrong(`Troppi tentativi. Riprova tra ${Math.max(1, Math.ceil((r.wait || 600) / 60))} min.`);
     pinWrong(r && r.left != null ? `Codice non valido · ${r.left} tentativi rimasti` : 'Codice non valido.');
@@ -697,6 +703,12 @@ function refreshUI(){
 }
 
 /* ---------- amministratore: profili ---------- */
+function copyLink(id){
+  const url = location.href.split('?')[0] + '?p=' + encodeURIComponent(id);
+  const done = () => toast('Link copiato');
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, () => window.prompt('Copia questo link:', url));
+  else window.prompt('Copia questo link:', url);
+}
 function startCreate(name){
   askPin({ title:`Codice per ${name}`, sub:'Scegli 4 cifre: le darai tu a questa persona',
     cancel: showHome,
@@ -780,9 +792,9 @@ function profPanelHTML(){
   if (ui.real) return `<div class="prof-bar"><span>Stai modificando la routine di <b>${esc(ui.user.name)}</b></span><button class="btn btn-sm" data-act="viewBack">← Torna al tuo profilo</button></div>`;
   const others = db.accounts.filter(a => a.id !== sess.me);
   const rows = others.length
-    ? others.map(a => `<div class="prof-row"><span class="avatar">${esc(initials(a.name))}</span><span class="pn">${esc(a.name)}</span><span class="spacer"></span><button class="btn btn-sm" data-act="viewAs" data-id="${esc(a.id)}">Apri routine</button><button class="btn btn-sm" data-act="resetPin" data-id="${esc(a.id)}">Nuovo codice</button><button class="btn btn-sm btn-danger" data-act="delProfile" data-id="${esc(a.id)}">${ui.confirmProf === a.id ? 'Conferma' : 'Elimina'}</button></div>`).join('')
+    ? others.map(a => `<div class="prof-row"><span class="avatar">${esc(initials(a.name))}</span><span class="pn">${esc(a.name)}</span><span class="spacer"></span><button class="btn btn-sm" data-act="viewAs" data-id="${esc(a.id)}">Apri routine</button><button class="btn btn-sm" data-act="copyLink" data-id="${esc(a.id)}">Copia link</button><button class="btn btn-sm" data-act="resetPin" data-id="${esc(a.id)}">Nuovo codice</button><button class="btn btn-sm btn-danger" data-act="delProfile" data-id="${esc(a.id)}">${ui.confirmProf === a.id ? 'Conferma' : 'Elimina'}</button></div>`).join('')
     : '<p class="sub">Nessun altro profilo ancora.</p>';
-  return `<div class="prof-panel"><p class="kicker">Profili</p>${rows}
+  return `<div class="prof-panel"><p class="kicker">Profili</p><div class="actions"><button class="btn btn-sm" data-act="copyLink" data-id="${esc(sess.me)}">Copia il tuo link</button></div>${rows}
     <form id="newProf" class="np" autocomplete="off">
       <input id="npName" maxlength="24" placeholder="Nome nuovo profilo, es. Marco" aria-label="Nome del nuovo profilo" />
       <button class="btn btn-primary" type="submit">Crea profilo</button>
@@ -1147,6 +1159,7 @@ document.addEventListener('click', e => {
     case 'del': removeEx(el.dataset.scope, el.dataset.key, el.dataset.id); break;
     case 'tag': if (ui.modal) { ui.modal.tag = el.dataset.tag; paintChips(); } break;
     case 'mDelete': deleteEx(); break;
+    case 'copyLink': copyLink(el.dataset.id); break;
     case 'logout': logout(); break;
     case 'viewAs': { const a = db.accounts.find(x => x.id === el.dataset.id); if (a && sess.admin && !ui.real) { ui.real = db.accounts.find(x => x.id === sess.me); ui.user = a; userData(a.id); showHome(); } break; }
     case 'viewBack': if (ui.real) { ui.user = ui.real; ui.real = null; showHome(); } break;
