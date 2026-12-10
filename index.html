@@ -393,9 +393,9 @@ const COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke
 const XICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 const DAYS = [['lun','Lunedì'],['mar','Martedì'],['mer','Mercoledì'],['gio','Giovedì'],['ven','Venerdì'],['sab','Sabato'],['dom','Domenica']];
 const CATS = {
-  palestra: { label:'Palestra', kicker:'Sala pesi', areaTitle:'Esercizi per parte',
+  palestra: { label:'GYM', kicker:'', areaTitle:'Esercizi per parte',
     areas:[['petto','Petto'],['tricipiti','Tricipiti'],['dorso','Dorso'],['bicipiti','Bicipiti'],['gambe','Gambe'],['spalle','Spalle'],['abs','Abs']] },
-  boxe: { label:'Boxe', kicker:'Ring & sacco', areaTitle:'Esercizi per area',
+  boxe: { label:'BOXE', kicker:'', areaTitle:'Esercizi per area',
     areas:[['attacco','Attacco'],['difesa','Difesa'],['footwork','Footwork'],['fisico','Fisico']] }
 };
 
@@ -777,7 +777,7 @@ function tileHTML(kind){
   const desc = kind === 'boxe' ? 'Routine settimanale, tecnica, footwork e fisico' : 'Routine settimanale, petto, dorso, gambe e spalle';
   return `<button class="tile ${kind}" data-act="open" data-kind="${kind}">
     <span class="arrow">↗</span>
-    <span class="k">${kind === 'boxe' ? '01 — Ring' : '02 — Sala'}</span>
+    <span class="k">${kind === 'boxe' ? '01' : '02'}</span>
     <span><h2>${C.label}</h2><span class="sub" style="display:block;margin-top:12px">${desc}</span></span>
     <span class="stats">
       <span class="stat"><b>${c.days}</b><span>giorni attivi</span></span>
@@ -814,7 +814,8 @@ function renderDisc(){
   setAccent(ui.kind);
   const full = sess.admin && !ui.real;
   if (!full) ui.tab = 'week';
-  $('#discKicker').textContent = C.kicker + (ui.user.id !== sess.me ? ' · ' + ui.user.name : '');
+  $('#discKicker').textContent = [C.kicker, ui.user.id !== sess.me ? ui.user.name : ''].filter(Boolean).join(' · ');
+  $('#discKicker').style.display = $('#discKicker').textContent ? '' : 'none';
   $('#discTitle').textContent = C.label;
   const tabs = full ? [['week','Routine settimanale'],['areas',C.areaTitle]] : [['week','Routine settimanale']];
   $('#discTabs').innerHTML = tabs.map(([t, l]) => `<button class="${ui.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${esc(l)}</button>`).join('');
