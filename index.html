@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#05060A" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="FORGE" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<title>FORGE Allenamenti</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#05060A; --surface:#0B0D14; --raised:#121522; --raised-2:#181C2C;
+  --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.14);
+  --white:#F4F6FB; --muted:#7F87A0;
+  --violet:#8B5CF6; --violet-soft:#B79CFF; --pink:#F0ABFC; --aqua:#5EEAD4;
+  --danger:#FB7185;
+  --r-xl:32px; --r-lg:24px; --r-md:18px; --r-pill:999px;
+  --display:'Sora',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg)}
+body{
+  min-height:100vh;background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 520px at 6% -12%, rgba(139,92,246,.22), transparent 60%),
+    radial-gradient(800px 520px at 108% 112%, rgba(94,234,212,.12), transparent 60%),
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed;
+  color:var(--white);font-family:var(--display);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  --accent:var(--violet);--on-accent:#fff;
+}
+body.palestra{--accent:var(--aqua);--on-accent:#04141A}
+body.boxe{--accent:var(--violet);--on-accent:#fff}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+input,textarea{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-md);padding:14px 16px;font-size:16px;outline:none;width:100%;transition:border-color .2s,box-shadow .2s}
+textarea{resize:none;line-height:1.4}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+body.palestra input:focus,body.palestra textarea:focus{box-shadow:0 0 0 4px rgba(94,234,212,.16)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.shell{max-width:1120px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(70px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 2px 26px}
+.brand{background:none;border:0;color:var(--white);font-weight:800;letter-spacing:.22em;font-size:14px;display:flex;align-items:center;gap:10px;padding:6px 0}
+.brand i,.brandmark i{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--aqua));box-shadow:0 0 18px var(--violet)}
+.userchip{display:flex;align-items:center;gap:14px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--aqua));display:grid;place-items:center;font-weight:700;font-size:13px;color:#05060A;flex:none}
+.link{background:none;border:0;color:var(--muted);font-size:14px;padding:6px 0;text-align:left;transition:color .2s}
+.link:hover{color:var(--white)}
+.screen{display:none}
+.screen.on{display:block;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.h1{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:10px 0 8px}
+.h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:6px 0 18px}
+.sub{color:var(--muted);font-size:15px;line-height:1.55}
+.muted{color:var(--muted)}
+.small{font-size:11px;letter-spacing:.06em}
+.spacer{flex:1}
+.btn{border:1px solid var(--line-2);background:var(--raised-2);border-radius:var(--r-pill);padding:12px 20px;font-size:14px;font-weight:600;transition:transform .15s,background .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--violet),#6D3BE0);border-color:transparent;color:#fff;box-shadow:0 12px 30px -12px rgba(139,92,246,.8)}
+.btn-danger{background:transparent;border-color:rgba(251,113,133,.35);color:var(--danger)}
+.btn-danger:hover{background:rgba(251,113,133,.08)}
+.btn-sm{padding:8px 14px;font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.tiles{grid-template-columns:1fr}}
+.tile{position:relative;overflow:hidden;text-align:left;border-radius:var(--r-xl);padding:28px;min-height:280px;border:1px solid var(--line);background:linear-gradient(180deg,var(--raised),var(--surface));display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:transform .25s,border-color .25s,box-shadow .25s;color:var(--white)}
+.tile:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 30px 60px -30px var(--accent)}
+.tile.boxe{--accent:var(--violet)}
+.tile.palestra{--accent:var(--aqua)}
+.tile::before{content:"";position:absolute;right:-90px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 65%);opacity:.32;pointer-events:none}
+.tile .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tile h2{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.tile .arrow{position:absolute;top:24px;right:24px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--accent);font-size:18px;background:rgba(255,255,255,.03)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 16px}
+.stat b{display:block;font-size:22px;font-weight:700}
+.stat span{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-bottom:28px}
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{background:none;border:0;color:var(--muted);padding:10px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600;transition:all .2s}
+.seg button:hover{color:var(--white)}
+.seg button.on{background:var(--accent);color:var(--on-accent);box-shadow:0 8px 24px -10px var(--accent)}
+.badge{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.06);color:var(--muted);white-space:nowrap}
+.area-note{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.ex{width:100%;display:flex;align-items:center;justify-content:space-between;border-radius:var(--r-md);background:rgba(255,255,255,.035);border:1px solid var(--line);text-align:left;transition:border-color .2s,background .2s;padding:0 6px 0 0;gap:2px}
+.ex:hover{border-color:var(--accent);background:rgba(255,255,255,.06)}
+.ex.ro{cursor:default}
+.ex.ro:hover{border-color:var(--line);background:rgba(255,255,255,.035)}
+.ex.ro .ex-main{padding-right:14px}
+.ex.ro .tools{display:none}
+.ex .n{display:flex;align-items:center;gap:8px;min-width:0;font-weight:600;font-size:13.5px}
+.ex .nt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex .meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.ex .txt{min-width:0;flex:1;display:block}
+.ex .note{display:block;margin-top:5px;font-size:11.5px;line-height:1.35;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-main{flex:1;min-width:0;display:block;background:none;border:0;text-align:left;padding:8px 0 8px 12px;border-radius:var(--r-md);color:inherit}
+.tools{display:flex;flex-direction:column;flex:none}
+.tool{width:24px;height:24px;border-radius:50%;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;transition:color .2s,background .2s}
+.tool svg{width:13px;height:13px}
+.tool:hover{color:var(--accent);background:rgba(255,255,255,.08)}
+.tool.x:hover{color:var(--danger);background:rgba(251,113,133,.12)}
+.pill{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:var(--r-pill);background:rgba(255,255,255,.06);white-space:nowrap}
+.ex .pill{padding:3px 8px;font-size:10.5px}
+.pill.reps{color:var(--accent)}
+.pill.rest{color:var(--aqua)}
+.pill.rnd{color:var(--violet-soft)}
+.t-fisico{--tc:var(--aqua)}
+.t-attacco{--tc:var(--violet)}
+.t-difesa{--tc:var(--white)}
+.t-footwork{--tc:var(--pink)}
+.t-petto{--tc:var(--violet)}
+.t-dorso{--tc:var(--aqua)}
+.t-gambe{--tc:var(--pink)}
+.t-spalle{--tc:var(--white)}
+.t-altro{--tc:#5B6178}
+.tag-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--tc);box-shadow:0 0 10px var(--tc)}
+.chips{display:flex;gap:10px}
+.chip{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--bg);color:var(--muted);font-weight:600;font-size:14px;transition:all .2s}
+.chip:hover{color:var(--white)}
+.chip.on{color:var(--white);border-color:var(--tc);background:rgba(255,255,255,.06);box-shadow:0 0 24px -10px var(--tc)}
+#tagChips{flex-wrap:wrap}
+#tagChips .chip{flex:1 1 calc(50% - 5px)}
+.pick-areas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pick-areas .chip{padding:12px 10px}
+.dur{display:flex;gap:10px}
+.dur input{min-width:0}
+.add{width:100%;border:1px dashed var(--line-2);background:transparent;color:var(--muted);border-radius:var(--r-md);padding:12px;font-size:13px;transition:all .2s}
+.add:hover{color:var(--accent);border-color:var(--accent)}
+.empty{font-size:13px;color:var(--muted);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:var(--r-md)}
+.auth{min-height:calc(100vh - 150px);display:grid;place-items:center;padding:10px 0 40px}
+.auth-inner{width:min(440px,100%);text-align:center}
+.brandmark{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.22em;font-size:14px;margin-bottom:26px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;text-align:left}
+.field label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.err{color:var(--danger);font-family:var(--mono);font-size:12px;min-height:18px;margin-top:10px;text-align:center}
+.err.info{color:var(--muted)}
+.pin-dots{display:flex;gap:16px;justify-content:center;margin:30px 0 4px}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line-2);transition:all .2s}
+.pin-dot.f{background:var(--accent);border-color:var(--accent);box-shadow:0 0 16px var(--accent)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px auto 0;max-width:320px}
+.key{aspect-ratio:1.45;border-radius:var(--r-lg);border:1px solid var(--line);background:linear-gradient(180deg,var(--raised),var(--surface));font-size:24px;font-weight:600;transition:transform .1s,background .15s,border-color .15s}
+.key:hover{border-color:var(--line-2)}
+.key:active{transform:scale(.95);background:var(--raised-2)}
+.key.ghost{background:transparent;border-color:transparent;color:var(--muted);font-size:14px;font-weight:500}
+.key.ghost:hover{color:var(--white)}
+.pin-hint{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);text-align:center;margin-top:8px}
+@media (pointer:coarse){.pin-hint{display:none}}
+.conn{margin-top:22px;display:none;flex-direction:column;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.conn.on{display:flex}
+.conn.bad{color:var(--danger)}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(3,4,8,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;place-items:center;padding:20px}
+.overlay.on{display:grid}
+.sheet{width:min(470px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:linear-gradient(180deg,var(--raised-2),var(--surface));border:1px solid var(--line-2);border-radius:var(--r-xl);padding:28px;box-shadow:0 40px 120px -30px var(--accent);animation:rise .3s ease both}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.actions{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,160px);background:var(--raised-2);border:1px solid var(--line-2);padding:12px 20px;border-radius:var(--r-pill);font-size:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 20px 50px -20px var(--accent);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0)}
+.toast-undo{margin-left:14px;background:none;border:0;color:var(--aqua);font-weight:700;font-size:14px;padding:0}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper input{text-align:center;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step{flex:none;width:48px;height:48px;border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--bg);color:var(--white);font-size:20px;display:grid;place-items:center;transition:border-color .2s,transform .1s}
+.step:hover{border-color:var(--accent)}
+.step:active{transform:scale(.95)}
+.pick-list{display:flex;flex-direction:column;gap:8px;max-height:min(44vh,340px);overflow-y:auto;margin-bottom:10px;padding-right:2px}
+.pick-hint{font-size:13px;line-height:1.5;color:var(--muted);text-align:center;padding:20px 12px;border:1px dashed var(--line-2);border-radius:var(--r-md)}
+.pick-row{width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r-md);background:rgba(255,255,255,.035);border:1px solid var(--line);text-align:left;transition:border-color .2s,background .2s}
+.pick-row:hover{border-color:var(--accent);background:rgba(255,255,255,.06)}
+.pick-row .txt{flex:1;min-width:0;display:block}
+.pick-row .n{display:block;font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-row .meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.pick-row .pill{padding:3px 8px;font-size:10.5px}
+.pick-plus{flex:none;min-width:28px;height:28px;border-radius:var(--r-pill);display:grid;place-items:center;padding:0 8px;background:rgba(255,255,255,.08);color:var(--accent);font-weight:700;font-size:15px;font-family:var(--mono)}
+.pick-plus.done{background:var(--accent);color:var(--on-accent);font-size:12px}
+.day-total{border-top:1px solid var(--line-2);padding-top:11px;margin-top:2px;display:flex;flex-direction:column;gap:5px}
+.dt-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dt-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dt-val{font-size:19px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.dt-sub{font-family:var(--mono);font-size:10.5px;line-height:1.45;color:var(--muted)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.dgrid2{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.dgrid2 .dcard{min-height:130px}
+.dcard{width:100%;text-align:left;color:var(--white);background:linear-gradient(180deg,var(--raised),var(--surface));border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.dcard:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 24px 50px -28px var(--accent)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dname{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px}
+.dcard .area-note{display:block;margin-bottom:5px}
+.dcard .empty{display:block}
+.cbar{display:flex;gap:3px;height:8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06)}
+.cbar i{display:block;background:var(--tc);min-width:4px;border-radius:99px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.cgrid>span{display:flex;align-items:center;gap:7px;font-size:12px;min-width:0}
+.cgrid>span.z{opacity:.38}
+.cgrid .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cgrid b{margin-left:auto;font-family:var(--mono);font-weight:500;font-size:12px}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.dfoot b{font-family:var(--display);font-size:15px;font-weight:700;color:var(--accent)}
+.dfoot em{font-style:normal}
+.dfoot .go{color:var(--accent)}
+.dpanel{max-width:720px;background:linear-gradient(180deg,var(--raised),var(--surface));border:1px solid var(--line);border-radius:var(--r-xl);padding:20px;display:flex;flex-direction:column;gap:9px;transition:border-color .15s,box-shadow .15s}
+.dpanel.drop{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 44px -12px var(--accent)}
+.dpanel .ex,.dpanel .ex-main{cursor:grab}
+.dpanel .ex.ro,.dpanel .ex.ro .ex-main{cursor:default}
+.dtitle{display:flex;align-items:center;gap:12px;margin:8px 0 18px;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.dtitle .tag-dot{width:14px;height:14px}
+.dhint{margin-top:16px;max-width:720px;font-size:13px}
+.ex.drag-src{opacity:.28}
+.ex.ghost{position:fixed;z-index:90;margin:0;pointer-events:none;background:var(--raised-2);border-color:var(--accent);box-shadow:0 24px 50px -14px var(--accent);transform:scale(1.03) rotate(1.2deg)}
+.ex{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.dragging{user-select:none;-webkit-user-select:none}
+body.dragging *{cursor:grabbing!important}
+.ins-line{position:fixed;z-index:85;height:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 12px var(--accent);pointer-events:none}
+.tray{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:88;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:calc(100vw - 24px);padding:10px;border-radius:var(--r-lg);background:rgba(11,13,20,.94);border:1px solid var(--line-2);box-shadow:0 20px 60px -20px var(--accent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tray-item{padding:10px 16px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--raised-2);font-size:13px;font-weight:600;transition:transform .12s,background .12s}
+.tray-item.hot{background:var(--accent);color:var(--on-accent);border-color:transparent;transform:scale(1.07)}
+.sync{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.sync.on i{background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+.sync.busy i{background:var(--violet);box-shadow:0 0 10px var(--violet)}
+.sync.err i{background:var(--danger);box-shadow:0 0 10px var(--danger)}
+@media(max-width:520px){.sync span{display:none}}
+.prof-panel{margin-top:32px;max-width:720px;display:flex;flex-direction:column;gap:10px}
+.prof-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,var(--raised),var(--surface))}
+.prof-row .pn{font-weight:600;font-size:15px}
+.prof-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding:14px 18px;border:1px solid var(--violet);border-radius:var(--r-lg);background:rgba(139,92,246,.1);font-size:14px}
+.np{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.np input{flex:1;min-width:160px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar" id="topbar" style="display:none">
+    <button class="brand" data-act="home"><i></i>FORGE</button>
+    <span class="sync" id="syncBadge"></span>
+    <div class="userchip" id="userchip"></div>
+  </header>
+
+  <!-- CODICE: l'unica porta d'ingresso, nessun nome visibile -->
+  <section class="screen" data-s="pin">
+    <div class="auth"><div class="auth-inner" id="pinBox">
+      <div class="brandmark"><i></i>FORGE</div>
+      <h1 class="h1" id="pinTitle"></h1>
+      <p class="sub" id="pinSub"></p>
+      <input id="pinCap" type="text" inputmode="numeric" autocomplete="off" aria-label="Codice a 4 cifre" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;border:0;padding:0" />
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div class="err" id="pinErr"></div>
+      <p class="pin-hint">Digita il codice con la tastiera · Esc per annullare</p>
+      <div class="pad">
+        <button class="key" data-act="key" data-d="1">1</button>
+        <button class="key" data-act="key" data-d="2">2</button>
+        <button class="key" data-act="key" data-d="3">3</button>
+        <button class="key" data-act="key" data-d="4">4</button>
+        <button class="key" data-act="key" data-d="5">5</button>
+        <button class="key" data-act="key" data-d="6">6</button>
+        <button class="key" data-act="key" data-d="7">7</button>
+        <button class="key" data-act="key" data-d="8">8</button>
+        <button class="key" data-act="key" data-d="9">9</button>
+        <span></span>
+        <button class="key" data-act="key" data-d="0">0</button>
+        <button class="key ghost" data-act="pinDel" aria-label="Cancella">⌫</button>
+      </div>
+      <div class="conn" id="conn"><span id="connTxt"></span><button class="btn btn-sm" id="connRetry" data-act="retry" style="display:none">Riprova</button></div>
+    </div></div>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" data-s="home">
+    <p class="kicker">Dashboard</p>
+    <h1 class="h1" style="margin-bottom:28px">Ciao, <span id="hiName"></span></h1>
+    <div class="tiles" id="tiles"></div>
+    <div id="profPanel"></div>
+  </section>
+
+  <!-- DISCIPLINA -->
+  <section class="screen" data-s="disc">
+    <div class="dhead">
+      <div>
+        <button class="link" data-act="home">← Home</button>
+        <p class="kicker" id="discKicker" style="margin-top:8px"></p>
+        <h1 class="h1" id="discTitle" style="margin-bottom:0"></h1>
+      </div>
+      <div class="seg" id="discTabs"></div>
+    </div>
+    <div id="discBody"></div>
+  </section>
+
+</div>
+
+<!-- ESERCIZIO (solo amministratore) -->
+<div class="overlay" id="overlay">
+  <form class="sheet" id="exForm" autocomplete="off">
+    <p class="kicker" id="mSub"></p>
+    <h2 class="h2" id="mTitle"></h2>
+    <div class="field">
+      <label for="fName">Esercizio</label>
+      <input id="fName" maxlength="60" placeholder="Es. Panca piana" required />
+    </div>
+    <div class="field" id="tagField">
+      <label>Tipo di allenamento</label>
+      <div class="chips" id="tagChips"></div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="fReps">Ripetizioni</label>
+        <input id="fReps" maxlength="20" placeholder="Es. 3×10" />
+      </div>
+      <div class="field">
+        <label for="fMin">Durata</label>
+        <div class="dur">
+          <input id="fMin" type="number" min="0" max="180" inputmode="numeric" placeholder="min" aria-label="Minuti" />
+          <input id="fSec" type="number" min="0" max="59" inputmode="numeric" placeholder="sec" aria-label="Secondi" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="fRestMin">Recupero</label>
+        <div class="dur">
+          <input id="fRestMin" type="number" min="0" max="60" inputmode="numeric" placeholder="min" aria-label="Minuti di recupero" />
+          <input id="fRestSec" type="number" min="0" max="59" inputmode="numeric" placeholder="sec" aria-label="Secondi di recupero" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="fRounds">Round</label>
+        <div class="stepper">
+          <button type="button" class="step" data-act="roundDec" aria-label="Meno round">−</button>
+          <input id="fRounds" type="number" min="0" max="50" inputmode="numeric" placeholder="–" />
+          <button type="button" class="step" data-act="roundInc" aria-label="Più round">+</button>
+        </div>
+      </div>
+      <div class="field" style="grid-column:1/-1">
+        <label for="fNote">Nota</label>
+        <textarea id="fNote" rows="2" maxlength="200" placeholder="Es. Schiena dritta, 2 secondi in discesa"></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" data-act="closeModal">Annulla</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-danger" data-act="mDelete" id="mDelete">Elimina</button>
+      <button type="submit" class="btn btn-primary">Salva</button>
+    </div>
+  </form>
+</div>
+
+<!-- SCELTA DALLA LISTA (solo amministratore) -->
+<div class="overlay" id="pickOverlay">
+  <div class="sheet">
+    <p class="kicker" id="pSub"></p>
+    <h2 class="h2">Aggiungi esercizio</h2>
+    <div class="pick-areas" id="pickAreas"></div>
+    <div class="pick-list" id="pickList"></div>
+    <div class="actions">
+      <button type="button" class="btn" data-act="pickNew">+ Nuovo esercizio</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-primary" data-act="pickClose" id="pickDone">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Collegamento al database (Supabase) =====
+   url = Project URL, key = chiave "anon / publishable" (pubblica per natura: la sicurezza
+   è nelle funzioni del database, che controllano il codice e i permessi di ciascuno). */
+const CFG = { url: 'https://bwilqeevnwxgeviqntax.supabase.co', key: 'sb_publishable_CIsWzgASt8xTh9J37UDsXQ_n6528XSh' };
+const CONFIGURED = /^https?:\/\/[^_]/.test(CFG.url) && CFG.key.length > 20 && CFG.key.indexOf('__') !== 0;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => (Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)).replace(/[^a-z0-9]/g, '').padEnd(8, '0');
+const initials = n => n.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="3"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+const XICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+const DAYS = [['lun','Lunedì'],['mar','Martedì'],['mer','Mercoledì'],['gio','Giovedì'],['ven','Venerdì'],['sab','Sabato'],['dom','Domenica']];
+const CATS = {
+  palestra: { label:'Palestra', kicker:'Sala pesi', areaTitle:'Esercizi per parte',
+    areas:[['petto','Petto & Tricipiti'],['dorso','Dorso & Bicipiti'],['gambe','Gambe'],['spalle','Spalle']] },
+  boxe: { label:'Boxe', kicker:'Ring & sacco', areaTitle:'Esercizi per area',
+    areas:[['attacco','Attacco'],['difesa','Difesa'],['footwork','Footwork'],['fisico','Fisico']] }
+};
+
+/* ---------- server ---------- */
+async function rpc(fn, args, keep){
+  const headers = { 'apikey': CFG.key, 'Content-Type': 'application/json' };
+  if (/^eyJ/.test(CFG.key)) headers.Authorization = 'Bearer ' + CFG.key;
+  const body = JSON.stringify(args || {});
+  let r;
+  try {
+    r = await fetch(CFG.url.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers, body, keepalive: !!keep && body.length < 60000 });
+  } catch (e) { const er = new Error('offline'); er.offline = true; throw er; }
+  const txt = await r.text();
+  let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+  if (!r.ok) { const er = new Error((j && j.message) || ('HTTP ' + r.status)); er.status = r.status; throw er; }
+  return j;
+}
+const isSessionErr = e => e && e.message === 'session';
+
+/* ---------- dati in memoria (copia di quello che il server dà a questa persona) ---------- */
+let db = { accounts: [], lib: null, data: {} };
+const sess = { token: null, me: null, admin: false };
+const SKEY = 'forge.session';
+
+function canon(v){
+  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+  return JSON.stringify(v === undefined ? null : v);
+}
+function normEx(ex){
+  if (!ex || typeof ex !== 'object' || !('mode' in ex)) return;
+  if (ex.mode === 'time') ex.reps = ''; else ex.dur = 0;
+  delete ex.mode;
+}
+function normRoutine(raw){
+  const r = raw && typeof raw === 'object' && !Array.isArray(raw) ? JSON.parse(JSON.stringify(raw)) : {};
+  for (const kind of Object.keys(CATS)) {
+    const d = r[kind] && typeof r[kind] === 'object' ? r[kind] : (r[kind] = {});
+    if (!d.week || typeof d.week !== 'object') d.week = {};
+    delete d.areas;
+    for (const [k] of DAYS) {
+      if (!Array.isArray(d.week[k])) d.week[k] = [];
+      d.week[k] = d.week[k].filter(ex => ex && typeof ex === 'object');
+      d.week[k].forEach(normEx);
+      if (kind === 'boxe') d.week[k].forEach(ex => { if (ex.tag === 'tecnica') ex.tag = 'attacco'; });
+    }
+  }
+  return r;
+}
+function normLib(raw){
+  const L = raw && typeof raw === 'object' && !Array.isArray(raw) ? JSON.parse(JSON.stringify(raw)) : {};
+  for (const kind of Object.keys(CATS)) {
+    const K = L[kind] && typeof L[kind] === 'object' ? L[kind] : (L[kind] = {});
+    if (kind === 'boxe' && Array.isArray(K.tecnica)) { K.attacco = K.tecnica.concat(Array.isArray(K.attacco) ? K.attacco : []); delete K.tecnica; }
+    for (const [a] of CATS[kind].areas) {
+      if (!Array.isArray(K[a])) K[a] = [];
+      K[a] = K[a].filter(ex => ex && typeof ex === 'object');
+      K[a].forEach(normEx);
+    }
+  }
+  return L;
+}
+function isAdmin(){ return !!sess.admin; }
+function lib(kind){
+  if (!db.lib || !db.lib[kind]) db.lib = normLib(db.lib);
+  return db.lib[kind];
+}
+function userData(id){
+  if (!db.data[id]) db.data[id] = normRoutine({});
+  const root = db.data[id];
+  for (const kind of Object.keys(CATS)) {
+    Object.defineProperty(root[kind], 'areas', { value: lib(kind), enumerable: false, writable: true, configurable: true });
+  }
+  return root;
+}
+
+/* ---------- interfaccia ---------- */
+const ui = { screen:'pin', user:null, real:null, kind:null, tab:'week', pin:null, modal:null, pick:null, confirmProf:null, dayKey:null, areaKey:null, noClickUntil:0 };
+
+function setAccent(kind){ document.body.classList.remove('boxe','palestra'); if (kind) document.body.classList.add(kind); }
+function go(s){
+  ui.screen = s;
+  document.querySelectorAll('.screen').forEach(el => el.classList.toggle('on', el.dataset.s === s));
+  $('#topbar').style.display = (s === 'home' || s === 'disc') ? 'flex' : 'none';
+  if (s !== 'disc') setAccent(null);
+  window.scrollTo(0, 0);
+}
+function toast(msg, undo){
+  const t = $('#toast'); t.textContent = msg;
+  if (undo) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'toast-undo'; b.textContent = 'Annulla';
+    b.addEventListener('click', () => { undo(); t.classList.remove('on'); });
+    t.appendChild(b);
+  }
+  t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), undo ? 5000 : 2200);
+}
+function setSync(state){
+  const b = $('#syncBadge'); if (!b) return;
+  const txt = { on: 'Sincronizzato', saving: 'Salvataggio…', err: 'Offline · riprovo', connecting: 'Connessione…' }[state] || '';
+  b.className = 'sync ' + (state === 'on' ? 'on' : state === 'err' ? 'err' : 'busy');
+  b.innerHTML = `<i></i><span>${txt}</span>`;
+}
+function conn(msg, bad){
+  const c = $('#conn');
+  c.classList.toggle('on', !!msg); c.classList.toggle('bad', !!bad);
+  $('#connTxt').textContent = msg || '';
+  $('#connRetry').style.display = bad ? '' : 'none';
+}
+function renderTop(){
+  if (!ui.user) return;
+  const me = ui.real || ui.user;
+  $('#userchip').innerHTML = `<span class="avatar">${esc(initials(me.name))}</span><button class="link" data-act="logout">Esci</button>`;
+}
+
+/* ---------- codice ---------- */
+function askPin({ title, sub, err = '', done, cancel }){
+  ui.pin = { buf:'', busy:false, done, cancel };
+  $('#pinTitle').textContent = title;
+  $('#pinSub').textContent = sub;
+  $('#pinErr').textContent = err; $('#pinErr').classList.remove('info');
+  paintPin();
+  go('pin');
+  if (matchMedia('(pointer:fine)').matches) setTimeout(() => { const c = $('#pinCap'); if (c) { c.value = ''; c.focus({ preventScroll: true }); } }, 40);
+}
+function paintPin(){
+  document.querySelectorAll('#pinDots .pin-dot').forEach((el, i) => el.classList.toggle('f', !!ui.pin && i < ui.pin.buf.length));
+}
+function pinKey(d){
+  const p = ui.pin;
+  if (!p || p.busy || p.buf.length >= 4) return;
+  p.buf += d; $('#pinErr').textContent = ''; paintPin();
+  if (p.buf.length === 4) {
+    p.busy = true;
+    setTimeout(() => { const code = p.buf; p.buf = ''; p.busy = false; paintPin(); p.done(code); }, 160);
+  }
+}
+function pinDel(){
+  const p = ui.pin; if (!p || p.busy) return;
+  p.buf = p.buf.slice(0, -1); paintPin();
+}
+function pinBusy(on, msg){
+  if (ui.pin) ui.pin.busy = on;
+  const e = $('#pinErr');
+  e.classList.toggle('info', !!on);
+  e.textContent = on ? (msg || '') : '';
+}
+function pinWrong(msg){
+  pinBusy(false);
+  const box = $('#pinBox');
+  box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+  $('#pinErr').textContent = msg;
+}
+function showLogin(err){
+  askPin({ title:'Chi si allena oggi?', sub:'Inserisci il tuo codice a 4 cifre', err: err || '', done: doLogin });
+}
+async function doLogin(code){
+  pinBusy(true, 'Accesso…');
+  try {
+    const r = await rpc('forge_login', { p_pin: code });
+    if (r && r.ok) { await startSession(r.token); return; }
+    if (r && r.error === 'locked') return pinWrong(`Troppi tentativi. Riprova tra ${Math.max(1, Math.ceil((r.wait || 600) / 60))} min.`);
+    pinWrong(r && r.left != null ? `Codice non valido · ${r.left} tentativi rimasti` : 'Codice non valido.');
+  } catch (e) {
+    sess.token = null;
+    pinWrong(e.offline ? 'Nessuna connessione. Riprova.' : 'Errore del server. Riprova.');
+  }
+}
+
+/* ---------- sessione e sincronizzazione ---------- */
+async function startSession(token){
+  sess.token = token;
+  let st;
+  try { st = await rpc('forge_state', { p_token: token }); }
+  catch (e) { sess.token = null; throw e; }
+  applyState(st, true);
+  sess.me = st.me;
+  ui.real = null;
+  ui.user = db.accounts.find(a => a.id === st.me) || { id: st.me, name: st.name || '', admin: !!st.admin, c: 0 };
+  userData(ui.user.id);
+  try { sessionStorage.setItem(SKEY, token); } catch (e) {}
+  setSync('on');
+  showHome();
+}
+function endSession(){
+  clearTimeout(sync.timer); sync.timer = 0; sync.pending = false;
+  sess.token = null; sess.me = null; sess.admin = false;
+  db = { accounts: [], lib: null, data: {} }; sync.last = {};
+  try { sessionStorage.removeItem(SKEY); } catch (e) {}
+  ui.user = null; ui.real = null; ui.modal = null; ui.pick = null; ui.dayKey = null; ui.areaKey = null;
+  $('#overlay').classList.remove('on'); $('#pickOverlay').classList.remove('on');
+  showLogin();
+}
+function sessionLost(msg){
+  endSession();
+  toast(msg || 'Sessione scaduta: inserisci di nuovo il codice');
+}
+async function logout(){
+  const tok = sess.token;
+  if (sync.pending || sync.pushing) await push();
+  endSession();
+  if (tok) rpc('forge_logout', { p_token: tok }).catch(() => {});
+}
+
+const sync = { last: {}, timer: 0, pending: false, pushing: false, again: false, polling: false, gen: 0, fail: 0 };
+function localPiece(k){ return k === 'lib' ? db.lib : (db.data[k.slice(2)] || null); }
+function setPiece(k, obj){ if (k === 'lib') db.lib = obj; else db.data[k.slice(2)] = obj; }
+
+/* applica lo stato del server; l'amministratore non perde le modifiche non ancora salvate */
+function applyState(st, fresh){
+  let changed = false;
+  sess.admin = !!st.admin;
+  if (!sess.admin) {
+    const me = st.me, R = normRoutine(st.routine);
+    db.accounts = [{ id: me, name: st.name || '', admin: false, c: 0 }];
+    if (canon(R) !== canon(db.data[me] || null)) { db.data = { [me]: R }; changed = true; }
+    sync.last['r:' + me] = canon(R);
+    if (!db.lib) db.lib = normLib({});
+    return changed;
+  }
+  const accs = (st.profiles || []).map(p => ({ id: p.id, name: p.name, admin: !!p.admin, c: p.c || 0 }));
+  if (canon(accs) !== canon(db.accounts)) { db.accounts = accs; changed = true; }
+  const remote = { lib: normLib(st.lib) };
+  for (const [id, d] of Object.entries(st.routines || {})) remote['r:' + id] = normRoutine(d);
+  for (const [k, obj] of Object.entries(remote)) {
+    const R = canon(obj), L = canon(localPiece(k));
+    if (R === L) { sync.last[k] = R; continue; }
+    if (!fresh && (k in sync.last) && L !== sync.last[k]) continue;
+    setPiece(k, obj); sync.last[k] = R; changed = true;
+  }
+  for (const id of Object.keys(db.data)) {
+    if (!db.accounts.some(a => a.id === id)) { delete db.data[id]; delete sync.last['r:' + id]; changed = true; }
+  }
+  return changed;
+}
+function persist(){
+  if (!sess.admin) return;
+  sync.pending = true; setSync('saving');
+  clearTimeout(sync.timer); sync.timer = setTimeout(() => push(), 400);
+}
+async function push(keep){
+  clearTimeout(sync.timer); sync.timer = 0;
+  if (!sess.token || !sess.admin) { sync.pending = false; return; }
+  if (sync.pushing) { sync.again = true; return; }
+  sync.pushing = true; sync.pending = false; sync.gen++;
+  try {
+    do {
+      sync.again = false;
+      const jobs = ['lib', ...Object.keys(db.data).map(id => 'r:' + id)];
+      for (const k of jobs) {
+        if (!localPiece(k)) continue;
+        const L = canon(localPiece(k));
+        if (L === sync.last[k]) continue;
+        setSync('saving');
+        if (k === 'lib') await rpc('forge_save_lib', { p_token: sess.token, p_data: JSON.parse(L) }, keep);
+        else await rpc('forge_save_routine', { p_token: sess.token, p_uid: k.slice(2), p_data: JSON.parse(L) }, keep);
+        sync.last[k] = L; sync.gen++;
+      }
+    } while (sync.again);
+    sync.fail = 0;
+    if (!sync.pending) setSync('on');
+  } catch (e) {
+    if (isSessionErr(e)) { sync.pushing = false; sessionLost(); return; }
+    setSync('err');
+    sync.pending = true;
+    clearTimeout(sync.timer); sync.timer = setTimeout(() => push(), Math.min(30000, 3000 * ++sync.fail));
+  } finally { sync.pushing = false; }
+}
+async function refreshFromServer(){
+  const st = await rpc('forge_state', { p_token: sess.token });
+  if (applyState(st, false)) refreshUI();
+}
+async function poll(){
+  if (!sess.token || sync.polling || document.hidden) return;
+  sync.polling = true;
+  const g = sync.gen, tok = sess.token;
+  try {
+    const st = await rpc('forge_state', { p_token: tok });
+    if (tok !== sess.token || g !== sync.gen || sync.pushing || sync.pending) return;
+    if (st.admin && !(st.profiles || []).some(p => p.id === st.me)) { sessionLost('Il tuo profilo non esiste più'); return; }
+    if (applyState(st, false)) refreshUI();
+    if (!sync.pending && !sync.pushing) setSync('on');
+  } catch (e) {
+    if (isSessionErr(e)) sessionLost(); else setSync('err');
+  } finally { sync.polling = false; }
+}
+function tick(){ if (sess.token) poll(); }
+function refreshUI(){
+  if (!sess.token) return;
+  const me = db.accounts.find(a => a.id === sess.me);
+  if (!me) return sessionLost('Il tuo profilo non esiste più');
+  if (ui.real) {
+    const v = db.accounts.find(a => a.id === ui.user.id);
+    if (!v) { ui.user = me; ui.real = null; } else { ui.user = v; ui.real = me; }
+  } else ui.user = me;
+  if (ui.screen === 'home') { renderTop(); renderHome(); }
+  else if (ui.screen === 'disc') {
+    if (drag.active) { setTimeout(refreshUI, 600); return; }
+    renderDisc();
+    if (ui.pick) paintPick();
+  }
+}
+
+/* ---------- amministratore: profili ---------- */
+function startCreate(name){
+  askPin({ title:`Codice per ${name}`, sub:'Scegli 4 cifre: le darai tu a questa persona',
+    cancel: showHome,
+    done: first => askPin({ title:'Conferma il codice', sub:'Ripeti le stesse 4 cifre', cancel: showHome,
+      done: second => {
+        if (second !== first) { toast('I codici non coincidono'); return showHome(); }
+        doCreate(name, first);
+      } }) });
+}
+async function doCreate(name, code){
+  pinBusy(true, 'Creazione del profilo…');
+  try {
+    await rpc('forge_create_profile', { p_token: sess.token, p_name: name, p_pin: code });
+    await refreshFromServer();
+    showHome(); toast(`Profilo di ${name} creato`);
+  } catch (e) {
+    if (isSessionErr(e)) return sessionLost();
+    showHome();
+    toast(e.message === 'pin_taken' ? 'Questo codice è già usato: sceglierne un altro' : e.message === 'name_taken' ? 'Esiste già un profilo con questo nome' : 'Operazione non riuscita');
+  }
+}
+function startReset(acc){
+  askPin({ title:`Nuovo codice per ${acc.name}`, sub:'Scegli 4 cifre', cancel: showHome,
+    done: first => askPin({ title:'Conferma il codice', sub:'Ripeti le stesse 4 cifre', cancel: showHome,
+      done: async second => {
+        if (second !== first) { toast('I codici non coincidono'); return showHome(); }
+        pinBusy(true, 'Salvataggio…');
+        try {
+          await rpc('forge_set_pin', { p_token: sess.token, p_uid: acc.id, p_pin: first });
+          await refreshFromServer();
+          showHome(); toast(`Nuovo codice impostato per ${acc.name}`);
+        } catch (e) {
+          if (isSessionErr(e)) return sessionLost();
+          showHome();
+          toast(e.message === 'pin_taken' ? 'Questo codice è già usato: sceglierne un altro' : 'Operazione non riuscita');
+        }
+      } }) });
+}
+async function adminDeleteProfile(id){
+  if (!sess.admin || id === sess.me) return;
+  try {
+    await rpc('forge_delete_profile', { p_token: sess.token, p_uid: id });
+    await refreshFromServer();
+    if (ui.user && ui.user.id === id) { ui.user = db.accounts.find(a => a.id === sess.me); ui.real = null; }
+    renderHome(); toast('Profilo eliminato');
+  } catch (e) { if (isSessionErr(e)) sessionLost(); else toast('Operazione non riuscita'); }
+}
+
+/* ---------- home ---------- */
+function showHome(){
+  ui.confirmProf = null; ui.kind = null; ui.dayKey = null; ui.areaKey = null;
+  $('#overlay').classList.remove('on'); $('#pickOverlay').classList.remove('on');
+  if (!ui.user) return showLogin();
+  renderTop(); renderHome(); go('home');
+}
+function countKind(kind){
+  const d = userData(ui.user.id)[kind];
+  const w = Object.values(d.week), a = Object.values(d.areas);
+  return { days: w.filter(l => l.length).length, total: w.flat().length + (isAdmin() && !ui.real ? a.flat().length : 0) };
+}
+function tileHTML(kind){
+  const c = countKind(kind), C = CATS[kind];
+  const desc = kind === 'boxe' ? 'Routine settimanale, tecnica, footwork e fisico' : 'Routine settimanale, petto, dorso, gambe e spalle';
+  return `<button class="tile ${kind}" data-act="open" data-kind="${kind}">
+    <span class="arrow">↗</span>
+    <span class="k">${kind === 'boxe' ? '01 — Ring' : '02 — Sala'}</span>
+    <span><h2>${C.label}</h2><span class="sub" style="display:block;margin-top:12px">${desc}</span></span>
+    <span class="stats">
+      <span class="stat"><b>${c.days}</b><span>giorni attivi</span></span>
+      <span class="stat"><b>${c.total}</b><span>esercizi</span></span>
+    </span>
+  </button>`;
+}
+function renderHome(){
+  $('#hiName').textContent = ui.user.name;
+  $('#tiles').innerHTML = tileHTML('boxe') + tileHTML('palestra');
+  $('#profPanel').innerHTML = profPanelHTML();
+}
+function profPanelHTML(){
+  if (!sess.admin) return '';
+  if (ui.real) return `<div class="prof-bar"><span>Stai modificando la routine di <b>${esc(ui.user.name)}</b></span><button class="btn btn-sm" data-act="viewBack">← Torna al tuo profilo</button></div>`;
+  const others = db.accounts.filter(a => a.id !== sess.me);
+  const rows = others.length
+    ? others.map(a => `<div class="prof-row"><span class="avatar">${esc(initials(a.name))}</span><span class="pn">${esc(a.name)}</span><span class="spacer"></span><button class="btn btn-sm" data-act="viewAs" data-id="${esc(a.id)}">Apri routine</button><button class="btn btn-sm" data-act="resetPin" data-id="${esc(a.id)}">Nuovo codice</button><button class="btn btn-sm btn-danger" data-act="delProfile" data-id="${esc(a.id)}">${ui.confirmProf === a.id ? 'Conferma' : 'Elimina'}</button></div>`).join('')
+    : '<p class="sub">Nessun altro profilo ancora.</p>';
+  return `<div class="prof-panel"><p class="kicker">Profili</p>${rows}
+    <form id="newProf" class="np" autocomplete="off">
+      <input id="npName" maxlength="24" placeholder="Nome nuovo profilo, es. Marco" aria-label="Nome del nuovo profilo" />
+      <button class="btn btn-primary" type="submit">Crea profilo</button>
+    </form></div>`;
+}
+
+/* ---------- routine ---------- */
+function openKind(kind){
+  ui.kind = kind; ui.tab = 'week'; ui.dayKey = null; ui.areaKey = null;
+  go('disc'); renderDisc();
+}
+function renderDisc(){
+  const C = CATS[ui.kind];
+  setAccent(ui.kind);
+  const full = sess.admin && !ui.real;
+  if (!full) ui.tab = 'week';
+  $('#discKicker').textContent = C.kicker + (ui.user.id !== sess.me ? ' · ' + ui.user.name : '');
+  $('#discTitle').textContent = C.label;
+  const tabs = full ? [['week','Routine settimanale'],['areas',C.areaTitle]] : [['week','Routine settimanale']];
+  $('#discTabs').innerHTML = tabs.map(([t, l]) => `<button class="${ui.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${esc(l)}</button>`).join('');
+  const d = userData(ui.user.id)[ui.kind];
+  $('#discBody').innerHTML = ui.tab === 'week' ? weekHTML(d) : areasHTML(d);
+}
+function fmtTotal(s){
+  if (s < 60) return `${s} s`;
+  if (s >= 3600) {
+    const tm = Math.round(s / 60), h = Math.floor(tm / 60), m = tm % 60;
+    return m ? `${h} h ${String(m).padStart(2, '0')} min` : `${h} h`;
+  }
+  const m = Math.floor(s / 60), r = s % 60;
+  return r ? `${m} min ${r} s` : `${m} min`;
+}
+function dayTime(list){
+  let work = 0, rest = 0, noDur = 0;
+  for (const ex of list) {
+    const r = Math.max(1, ex.rounds || 0);
+    if (ex.dur > 0) work += ex.dur * r; else noDur++;
+    rest += (ex.rest || 0) * r;
+  }
+  return { work, rest, total: work + rest, noDur };
+}
+function dayTotalHTML(list){
+  const t = dayTime(list);
+  if (!t.total) return '';
+  const parts = [];
+  if (t.work) parts.push(`Lavoro ${fmtTotal(t.work)}`);
+  parts.push(t.rest ? `Recuperi ${fmtTotal(t.rest)}` : 'Recuperi non impostati');
+  const note = t.noDur ? `<div class="dt-sub">${t.noDur} ${t.noDur === 1 ? 'esercizio senza durata (non conteggiato)' : 'esercizi senza durata (non conteggiati)'}</div>` : '';
+  return `<div class="day-total">
+    <div class="dt-row"><span class="dt-label">${t.noDur ? 'Totale parziale' : 'Totale'}</span><span class="dt-val">${fmtTotal(t.total)}</span></div>
+    <div class="dt-sub">${parts.join(' + ')}</div>
+    ${note}
+  </div>`;
+}
+function fmtDur(s){
+  if (!s) return '—';
+  const m = Math.floor(s / 60), r = s % 60;
+  if (!m) return `${r} s`;
+  return r ? `${m}:${String(r).padStart(2, '0')} min` : `${m} min`;
+}
+function fmtRest(s){
+  if (!s) return '—';
+  const m = Math.floor(s / 60), r = s % 60;
+  return m ? `${m}:${String(r).padStart(2, '0')}` : `${r}s`;
+}
+function measureHTML(ex){
+  const out = [];
+  if (ex.reps) out.push(`<span class="pill reps">Rip ${esc(ex.reps)}</span>`);
+  if (ex.dur) out.push(`<span class="pill reps">Tempo ${fmtDur(ex.dur)}</span>`);
+  return out.length ? out.join('') : '<span class="pill reps">Rip —</span>';
+}
+function exHTML(ex, scope, key, o = {}){
+  const tagOk = o.tag && CATS[ui.kind].areas.some(a => a[0] === o.tag);
+  const dot = tagOk ? `<i class="tag-dot t-${o.tag}" title="${esc((CATS[ui.kind].areas.find(a => a[0] === o.tag) || ['', ''])[1])}"></i>` : '';
+  return `<div class="ex${o.ro ? ' ro' : ''}"><button class="ex-main"${o.ro ? '' : ' data-act="edit"'} data-scope="${scope}" data-key="${key}" data-id="${esc(ex.id)}">
+    <span class="txt">
+      <span class="n">${dot}<span class="nt">${esc(ex.name)}</span></span>
+      <span class="meta">
+        ${ex.rounds ? `<span class="pill rnd">Round ${esc(ex.rounds)}</span>` : ''}${measureHTML(ex)}
+        <span class="pill rest">Rec ${fmtRest(ex.rest)}</span>
+      </span>
+      ${ex.note ? `<span class="note">${esc(ex.note)}</span>` : ''}
+    </span>
+    </button>
+    ${o.ro ? '' : `<span class="tools">
+      <button type="button" class="tool" data-act="dup" data-scope="${scope}" data-key="${key}" data-id="${esc(ex.id)}" aria-label="Duplica esercizio" title="Duplica">${COPY}</button>
+      <button type="button" class="tool x" data-act="del" data-scope="${scope}" data-key="${key}" data-id="${esc(ex.id)}" aria-label="Elimina esercizio" title="Elimina">${XICON}</button>
+    </span>`}
+  </div>`;
+}
+function pcts(counts){
+  const tot = counts.reduce((a, b) => a + b, 0);
+  if (!tot) return counts.map(() => 0);
+  const raw = counts.map(c => c * 100 / tot), fl = raw.map(Math.floor);
+  const rem = 100 - fl.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => [r - fl[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rem).forEach(([, i]) => fl[i]++);
+  return fl;
+}
+function mixHTML(list){
+  const cats = CATS[ui.kind].areas.map(([k, l]) => ({ k, l, n: list.filter(ex => ex.tag === k).length }));
+  const other = list.length - cats.reduce((a, c) => a + c.n, 0);
+  if (other > 0) cats.push({ k: 'altro', l: 'Senza tipo', n: other });
+  const p = pcts(cats.map(c => c.n));
+  const bar = cats.filter(c => c.n).map(c => `<i class="t-${c.k}" style="flex:${c.n}"></i>`).join('');
+  return `<span class="cbar">${bar}</span>
+    <span class="cgrid">${cats.map((c, i) => `<span class="${c.n ? '' : 'z'}"><i class="tag-dot t-${c.k}"></i><span class="cn">${esc(c.l)}</span><b>${p[i]}%</b></span>`).join('')}</span>`;
+}
+function weekHTML(d){
+  if (ui.dayKey) return dayDetailHTML(d);
+  const cards = DAYS.map(([k, label]) => {
+    const list = d.week[k], t = dayTime(list);
+    const emptyTxt = sess.admin ? 'Nessun esercizio · tocca per aggiungere' : 'Nessun esercizio';
+    return `<button class="dcard" data-act="openDay" data-key="${k}">
+      <span class="dh"><span class="dname">${label}</span><span class="badge">${list.length} ${list.length === 1 ? 'esercizio' : 'esercizi'}</span></span>
+      ${list.length ? mixHTML(list) : `<span class="empty">${emptyTxt}</span>`}
+      <span class="dfoot"><span>${t.total ? `<b>${fmtTotal(t.total)}</b> <em>${t.noDur ? 'parziale' : 'totale'}</em>` : '<em>Durata —</em>'}</span><span class="go">Apri →</span></span>
+    </button>`;
+  }).join('');
+  const intro = sess.admin
+    ? 'Le percentuali mostrano come si divide ogni giornata, in base al numero di esercizi. Tocca un giorno per aprirlo.'
+    : 'Tocca un giorno per vedere i tuoi esercizi. Le percentuali mostrano come si divide la giornata.';
+  return `<p class="sub" style="margin-bottom:16px">${intro}</p><div class="dgrid">${cards}</div>`;
+}
+function dayDetailHTML(d){
+  const k = ui.dayKey, day = DAYS.find(x => x[0] === k);
+  const list = d.week[k] || [];
+  const ro = !sess.admin;
+  const hint = ro
+    ? 'Routine preparata per te: puoi consultarla, ma non modificarla.'
+    : 'Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un altro giorno, portalo su uno dei giorni che compaiono in alto.';
+  return `<button class="link" data-act="backList">← Tutti i giorni</button>
+    <h2 class="dtitle">${day ? day[1] : esc(k)}</h2>
+    <section class="dpanel" data-day="${k}">
+      ${list.length ? mixHTML(list) : ''}
+      ${list.length ? list.map(ex => exHTML(ex, 'week', k, { tag: ex.tag, ro })).join('') : '<div class="empty">Nessun esercizio</div>'}
+      ${sess.admin ? '<button class="add" data-act="add" data-scope="week" data-key="' + k + '">+ Aggiungi esercizio</button>' : ''}
+      ${dayTotalHTML(list)}
+    </section>
+    <p class="sub dhint">${hint}</p>`;
+}
+function areasHTML(d){
+  const note = `<p class="sub" style="margin-bottom:16px">Apri un’area per vedere e gestire i suoi esercizi. Queste liste sono condivise: le usi per costruire le routine, e cambiarle qui non modifica le routine già salvate.</p>`;
+  return note + `<div class="dgrid dgrid2">${CATS[ui.kind].areas.map(([k, label]) => {
+    const n = d.areas[k].length;
+    return `<button class="dcard" data-act="openArea" data-key="${k}">
+      <span class="dh"><span>${k === 'attacco' || k === 'difesa' ? '<span class="area-note">Tecnica</span>' : ''}<span class="dname"><i class="tag-dot t-${k}"></i>${esc(label)}</span></span><span class="badge">${n}</span></span>
+      <span class="dfoot"><span>${n ? `<b>${n}</b> <em>${n === 1 ? 'esercizio' : 'esercizi'}</em>` : '<em>Nessun esercizio</em>'}</span><span class="go">Apri →</span></span>
+    </button>`;
+  }).join('')}</div>`;
+}
+function areaDetailHTML(d){
+  const k = ui.areaKey, a = CATS[ui.kind].areas.find(x => x[0] === k);
+  const list = d.areas[k] || [];
+  return `<button class="link" data-act="backList">← Tutte le aree</button>
+    <h2 class="dtitle"><i class="tag-dot t-${k}"></i>${esc(a ? a[1] : k)}</h2>
+    <section class="dpanel" data-area="${k}">
+      ${list.length ? list.map(ex => exHTML(ex, 'area', k, {})).join('') : '<div class="empty">Nessun esercizio</div>'}
+      <button class="add" data-act="add" data-scope="area" data-key="${k}">+ Aggiungi esercizio</button>
+    </section>
+    <p class="sub dhint">Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un’altra area, portalo su una delle aree che compaiono in alto.</p>`;
+}
+
+/* ---------- finestra esercizio (solo amministratore) ---------- */
+function listFor(scope, key){
+  const d = userData(ui.user.id)[ui.kind];
+  return scope === 'week' ? d.week[key] : d.areas[key];
+}
+function scopeLabel(scope, key){
+  const C = CATS[ui.kind];
+  if (scope === 'week') { const d = DAYS.find(([k]) => k === key); return `${C.label} · ${d ? d[1] : key}`; }
+  const a = C.areas.find(([k]) => k === key);
+  return `${C.label} · ${a ? a[1] : key}`;
+}
+function openModal(scope, key, id){
+  if (!sess.admin) return;
+  const list = listFor(scope, key);
+  if (!list) return;
+  const ex = id ? list.find(x => x.id === id) : null;
+  if (id && !ex) return;
+  ui.modal = { scope, key, id: ex ? ex.id : null, tag: scope === 'area' ? key : (ex ? (ex.tag || '') : CATS[ui.kind].areas[0][0]) };
+  $('#mSub').textContent = scopeLabel(scope, key);
+  $('#mTitle').textContent = ex ? 'Modifica esercizio' : 'Nuovo esercizio';
+  $('#fName').value = ex ? ex.name : '';
+  $('#fReps').value = ex ? (ex.reps || '') : '';
+  $('#fMin').value = ex && ex.dur ? Math.floor(ex.dur / 60) : '';
+  $('#fSec').value = ex && ex.dur && ex.dur % 60 ? ex.dur % 60 : '';
+  $('#fRounds').value = ex && ex.rounds ? ex.rounds : '';
+  $('#fNote').value = ex && ex.note ? ex.note : '';
+  $('#fRestMin').value = ex && ex.rest >= 60 ? Math.floor(ex.rest / 60) : '';
+  $('#fRestSec').value = ex && ex.rest && ex.rest % 60 ? ex.rest % 60 : '';
+  $('#mDelete').style.display = ex ? '' : 'none';
+  $('#tagField label').textContent = ui.kind === 'boxe' ? 'Tipo di allenamento' : 'Parte del corpo';
+  $('#tagChips').innerHTML = CATS[ui.kind].areas.map(([k, l]) => `<button type="button" class="chip t-${k}" data-act="tag" data-tag="${k}"><i class="tag-dot"></i>${esc(l)}</button>`).join('');
+  paintChips();
+  $('#overlay').classList.add('on');
+  if (matchMedia('(pointer:fine)').matches) setTimeout(() => $('#fName').focus(), 60);
+}
+function libraryFor(area){
+  const d = userData(ui.user.id)[ui.kind];
+  const seen = new Set(), out = [];
+  d.areas[area].forEach(ex => {
+    const sig = [String(ex.name || '').trim().toLowerCase(), ex.reps || '', ex.dur || 0, ex.rest || 0, ex.rounds || 0, ex.note || ''].join('|');
+    if (!seen.has(sig)) { seen.add(sig); out.push(ex); }
+  });
+  return out;
+}
+function openPick(key){
+  if (!sess.admin) return;
+  ui.pick = { key, area: null, lib: [], added: {} };
+  const dl = DAYS.find(([k]) => k === key);
+  $('#pSub').textContent = `${CATS[ui.kind].label} · ${dl ? dl[1] : key}`;
+  $('#pickAreas').innerHTML = CATS[ui.kind].areas.map(([k, l]) =>
+    `<button type="button" class="chip t-${k}" data-act="pickArea" data-area="${k}"><i class="tag-dot"></i>${esc(l)}</button>`).join('');
+  paintPick();
+  $('#pickOverlay').classList.add('on');
+}
+function paintPick(){
+  const p = ui.pick; if (!p) return;
+  if (p.area) p.lib = libraryFor(p.area);
+  document.querySelectorAll('#pickAreas .chip').forEach(c => c.classList.toggle('on', c.dataset.area === p.area));
+  const n = Object.values(p.added).reduce((a, b) => a + b, 0);
+  $('#pickDone').textContent = n ? 'Fatto' : 'Chiudi';
+  const box = $('#pickList');
+  if (!p.area) { box.innerHTML = `<div class="pick-hint">Scegli un’area per vedere la lista di esercizi.</div>`; return; }
+  if (!p.lib.length) { box.innerHTML = `<div class="pick-hint">Questa lista è ancora vuota. Aggiungi esercizi nella scheda ${esc(CATS[ui.kind].areaTitle)}, oppure crea un nuovo esercizio.</div>`; return; }
+  const st = box.scrollTop;
+  box.innerHTML = p.lib.map((ex, i) => `<button type="button" class="pick-row" data-act="pickAdd" data-i="${i}">
+    <span class="txt"><span class="n">${esc(ex.name)}</span><span class="meta">${ex.rounds ? `<span class="pill rnd">Round ${esc(ex.rounds)}</span>` : ''}${measureHTML(ex)}<span class="pill rest">Rec ${fmtRest(ex.rest)}</span></span></span>
+    ${p.added[i] ? `<span class="pick-plus done">✓ ${p.added[i]}</span>` : `<span class="pick-plus">+</span>`}
+  </button>`).join('');
+  box.scrollTop = st;
+}
+function pickArea(a){
+  const p = ui.pick; if (!p) return;
+  p.area = a; p.added = {};
+  paintPick();
+}
+function pickAdd(i){
+  const p = ui.pick, src = p && p.lib[i]; if (!src || !sess.admin) return;
+  const d = userData(ui.user.id)[ui.kind];
+  const item = { id: uid(), name: src.name, reps: src.reps || '', dur: src.dur || 0, rest: src.rest || 0, rounds: src.rounds || 0, note: src.note || '', tag: p.area };
+  d.week[p.key].push(item);
+  p.added[i] = (p.added[i] || 0) + 1;
+  persist(); renderDisc(); paintPick();
+}
+function closePick(){
+  const p = ui.pick;
+  const n = p ? Object.values(p.added).reduce((a, b) => a + b, 0) : 0;
+  $('#pickOverlay').classList.remove('on'); ui.pick = null;
+  if (n) toast(n === 1 ? 'Esercizio aggiunto' : `${n} esercizi aggiunti`);
+}
+function pickNew(){
+  const p = ui.pick; if (!p) return;
+  const { key, area } = p;
+  $('#pickOverlay').classList.remove('on'); ui.pick = null;
+  openModal('week', key, null);
+  if (area && ui.modal) { ui.modal.tag = area; paintChips(); }
+}
+function paintChips(){
+  document.querySelectorAll('#tagChips .chip').forEach(c => c.classList.toggle('on', !!ui.modal && c.dataset.tag === ui.modal.tag));
+}
+function closeModal(){ $('#overlay').classList.remove('on'); ui.modal = null; }
+function dupEx(scope, key, id){
+  if (!sess.admin) return;
+  const list = listFor(scope, key);
+  const i = list ? list.findIndex(x => x.id === id) : -1;
+  if (i < 0) return;
+  list.splice(i + 1, 0, { ...list[i], id: uid() });
+  persist(); renderDisc(); toast('Esercizio duplicato');
+}
+function removeEx(scope, key, id){
+  if (!sess.admin) return;
+  const list = listFor(scope, key);
+  const i = list ? list.findIndex(x => x.id === id) : -1;
+  if (i < 0) return;
+  const item = list.splice(i, 1)[0];
+  persist(); renderDisc();
+  toast('Esercizio eliminato', () => {
+    const l = listFor(scope, key);
+    l.splice(Math.min(i, l.length), 0, item);
+    persist();
+    if (ui.screen === 'disc') renderDisc();
+  });
+}
+function deleteEx(){
+  const m = ui.modal; if (!m || !m.id || !sess.admin) return;
+  const list = listFor(m.scope, m.key);
+  const i = list.findIndex(x => x.id === m.id);
+  if (i > -1) list.splice(i, 1);
+  persist(); closeModal(); renderDisc(); toast('Esercizio eliminato');
+}
+$('#exForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = ui.modal; if (!m || !sess.admin) return;
+  const name = $('#fName').value.trim();
+  if (!name) { $('#fName').focus(); return; }
+  const dur = Math.max(0, parseInt($('#fMin').value, 10) || 0) * 60 + Math.min(59, Math.max(0, parseInt($('#fSec').value, 10) || 0));
+  const item = {
+    id: m.id || uid(),
+    name,
+    reps: $('#fReps').value.trim(),
+    dur,
+    rest: Math.max(0, parseInt($('#fRestMin').value, 10) || 0) * 60 + Math.min(59, Math.max(0, parseInt($('#fRestSec').value, 10) || 0)),
+    rounds: Math.min(50, Math.max(0, parseInt($('#fRounds').value, 10) || 0)),
+    note: $('#fNote').value.trim(),
+    ...(m.scope === 'week' ? { tag: m.tag } : {})
+  };
+  const list = listFor(m.scope, m.key);
+  const i = list.findIndex(x => x.id === item.id);
+  if (m.scope === 'area' && m.tag && m.tag !== m.key) {
+    if (i > -1) list.splice(i, 1);
+    userData(ui.user.id)[ui.kind].areas[m.tag].push(item);
+  } else if (i > -1) list[i] = item; else list.push(item);
+  persist(); closeModal(); renderDisc();
+  toast(m.id ? 'Esercizio aggiornato' : 'Esercizio aggiunto');
+});
+$('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeModal(); });
+$('#pickOverlay').addEventListener('click', e => { if (e.target.id === 'pickOverlay') closePick(); });
+
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'newProf') return;
+  e.preventDefault();
+  if (!sess.admin) return;
+  const name = $('#npName').value.trim();
+  if (!name) { toast('Scrivi un nome'); return; }
+  if (db.accounts.some(a => a.name.toLowerCase() === name.toLowerCase())) { toast('Esiste già un profilo con questo nome'); return; }
+  startCreate(name);
+});
+
+/* ---------- comandi ---------- */
+document.addEventListener('keydown', e => {
+  if (ui.screen === 'pin' && ui.pin) {
+    const np = /^Numpad(\d)$/.exec(e.code || '');
+    const dg = (e.ctrlKey || e.metaKey || e.altKey) ? null : (np ? np[1] : (/^\d$/.test(e.key) ? e.key : null));
+    if (dg !== null) { e.preventDefault(); pinKey(dg); }
+    else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); pinDel(); }
+    else if (e.key === 'Escape' && ui.pin.cancel) ui.pin.cancel();
+  } else if (e.key === 'Escape') { if (ui.pick) closePick(); else if (ui.modal) closeModal(); }
+});
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  if (performance.now() < ui.noClickUntil) return;
+  switch (el.dataset.act) {
+    case 'retry': loadRetry(); break;
+    case 'key': pinKey(el.dataset.d); break;
+    case 'pinDel': pinDel(); break;
+    case 'home': if (ui.user) showHome(); break;
+    case 'open': openKind(el.dataset.kind); break;
+    case 'tab': ui.tab = el.dataset.tab; ui.dayKey = null; ui.areaKey = null; renderDisc(); break;
+    case 'openDay': ui.dayKey = el.dataset.key; renderDisc(); window.scrollTo(0, 0); break;
+    case 'openArea': ui.areaKey = el.dataset.key; renderDisc(); window.scrollTo(0, 0); break;
+    case 'backList': if (ui.tab === 'week') ui.dayKey = null; else ui.areaKey = null; renderDisc(); window.scrollTo(0, 0); break;
+    case 'add': if (!sess.admin) break; if (el.dataset.scope === 'week') openPick(el.dataset.key); else openModal(el.dataset.scope, el.dataset.key, null); break;
+    case 'pickArea': pickArea(el.dataset.area); break;
+    case 'pickAdd': pickAdd(+el.dataset.i); break;
+    case 'pickNew': pickNew(); break;
+    case 'pickClose': closePick(); break;
+    case 'edit': openModal(el.dataset.scope, el.dataset.key, el.dataset.id); break;
+    case 'closeModal': closeModal(); break;
+    case 'roundDec': case 'roundInc': { const inp = $('#fRounds'); const v = parseInt(inp.value, 10) || 0; const nv = el.dataset.act === 'roundInc' ? Math.min(50, v + 1) : Math.max(0, v - 1); inp.value = nv || ''; break; }
+    case 'dup': dupEx(el.dataset.scope, el.dataset.key, el.dataset.id); break;
+    case 'del': removeEx(el.dataset.scope, el.dataset.key, el.dataset.id); break;
+    case 'tag': if (ui.modal) { ui.modal.tag = el.dataset.tag; paintChips(); } break;
+    case 'mDelete': deleteEx(); break;
+    case 'logout': logout(); break;
+    case 'viewAs': { const a = db.accounts.find(x => x.id === el.dataset.id); if (a && sess.admin && !ui.real) { ui.real = db.accounts.find(x => x.id === sess.me); ui.user = a; userData(a.id); showHome(); } break; }
+    case 'viewBack': if (ui.real) { ui.user = ui.real; ui.real = null; showHome(); } break;
+    case 'resetPin': { const a = db.accounts.find(x => x.id === el.dataset.id); if (a && sess.admin) startReset(a); break; }
+    case 'delProfile': { const id = el.dataset.id; if (ui.confirmProf !== id) { ui.confirmProf = id; renderHome(); } else { ui.confirmProf = null; adminDeleteProfile(id); } break; }
+  }
+});
+
+/* ---------- trascinamento (solo amministratore) ---------- */
+const drag = { t: 0, raf: 0, active: false, el: null, ghost: null, line: null, tray: null, idx: 0, src: null, over: null, id: null, type: '', scope: '', sx: 0, sy: 0, x: 0, y: 0, ox: 0, oy: 0 };
+function dragReset(){
+  clearTimeout(drag.t); cancelAnimationFrame(drag.raf);
+  if (drag.ghost) drag.ghost.remove();
+  if (drag.line) drag.line.remove();
+  if (drag.tray) drag.tray.remove();
+  if (drag.el) drag.el.classList.remove('drag-src');
+  if (drag.over) drag.over.classList.remove('drop', 'hot');
+  document.body.classList.remove('dragging');
+  Object.assign(drag, { t: 0, raf: 0, active: false, el: null, ghost: null, line: null, tray: null, idx: 0, src: null, over: null, id: null });
+}
+function startDrag(){
+  if (!drag.el || drag.active) return;
+  clearTimeout(drag.t);
+  drag.active = true;
+  const r = drag.el.getBoundingClientRect();
+  drag.ox = drag.x - r.left; drag.oy = drag.y - r.top;
+  const g = drag.el.cloneNode(true);
+  g.classList.add('ghost');
+  g.style.width = r.width + 'px';
+  document.body.appendChild(g);
+  const ln = document.createElement('div');
+  ln.className = 'ins-line'; ln.style.display = 'none';
+  document.body.appendChild(ln);
+  drag.line = ln;
+  const pool = drag.scope === 'area' ? CATS[ui.kind].areas : DAYS;
+  const cur = drag.scope === 'area' ? ui.areaKey : ui.dayKey;
+  const tr = document.createElement('div');
+  tr.className = 'tray';
+  tr.innerHTML = pool.filter(p => p[0] !== cur).map(([k, l]) => `<div class="tray-item" data-key="${k}">${esc(l)}</div>`).join('');
+  document.body.appendChild(tr);
+  drag.tray = tr;
+  drag.ghost = g;
+  drag.el.classList.add('drag-src');
+  document.body.classList.add('dragging');
+  try { getSelection().removeAllRanges(); } catch (err) {}
+  try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
+  moveDrag();
+  drag.raf = requestAnimationFrame(autoScroll);
+}
+function placeLine(sec){
+  const line = drag.line;
+  if (!line) return;
+  if (!sec) { line.style.display = 'none'; return; }
+  const cards = [...sec.querySelectorAll('.ex')].filter(c => c !== drag.el);
+  let idx = cards.length;
+  for (let i = 0; i < cards.length; i++) {
+    const r = cards[i].getBoundingClientRect();
+    if (drag.y < r.top + r.height / 2) { idx = i; break; }
+  }
+  drag.idx = idx;
+  let y, rect;
+  if (!cards.length) {
+    rect = (sec.querySelector('.empty') || sec).getBoundingClientRect();
+    y = rect.top + rect.height / 2;
+  } else if (idx < cards.length) {
+    rect = cards[idx].getBoundingClientRect(); y = rect.top - 5;
+  } else {
+    rect = cards[cards.length - 1].getBoundingClientRect(); y = rect.bottom + 5;
+  }
+  line.style.display = 'block';
+  line.style.left = rect.left + 'px';
+  line.style.width = rect.width + 'px';
+  line.style.top = (y - 1.5) + 'px';
+}
+function moveDrag(){
+  const g = drag.ghost; if (!g) return;
+  g.style.left = (drag.x - drag.ox) + 'px';
+  g.style.top = (drag.y - drag.oy) + 'px';
+  const under = document.elementFromPoint(drag.x, drag.y);
+  const ti = under && under.closest('.tray-item');
+  const panel = ti ? null : (under && under.closest('.dpanel'));
+  const target = ti || panel || null;
+  placeLine(panel);
+  if (drag.over !== target) {
+    if (drag.over) drag.over.classList.remove('drop', 'hot');
+    if (target) target.classList.add(ti ? 'hot' : 'drop');
+    drag.over = target;
+  }
+}
+function autoScroll(){
+  if (!drag.active) return;
+  const m = 80;
+  const tb = drag.tray ? drag.tray.getBoundingClientRect().bottom : 0;
+  const v = (tb && drag.y < tb) ? 0 : drag.y < m ? -(m - drag.y) / 5 : drag.y > innerHeight - m ? (drag.y - (innerHeight - m)) / 5 : 0;
+  if (v) { window.scrollBy(0, v); moveDrag(); }
+  drag.raf = requestAnimationFrame(autoScroll);
+}
+function moveExercise(src, to, idx){
+  if (!sess.admin || src.scope !== to.scope) return;
+  const d = userData(ui.user.id)[ui.kind];
+  const get = (scope, key) => scope === 'week' ? d.week[key] : d.areas[key];
+  const from = get(src.scope, src.key), dest = get(to.scope, to.key);
+  if (!from || !dest) return;
+  const i = from.findIndex(x => x.id === src.id);
+  if (i < 0) return;
+  const item = from.splice(i, 1)[0];
+  const at = Math.max(0, Math.min(idx || 0, dest.length));
+  dest.splice(at, 0, item);
+  if (from === dest && at === i) return;
+  persist(); renderDisc();
+  const pool = to.scope === 'week' ? DAYS : CATS[ui.kind].areas;
+  const hit = pool.find(p => p[0] === to.key);
+  toast(from === dest ? 'Ordine aggiornato' : `Spostato in ${hit ? hit[1] : ''}`, () => {
+    const dd = userData(ui.user.id)[ui.kind];
+    const pickL = (scope, key) => scope === 'week' ? dd.week[key] : dd.areas[key];
+    const f2 = pickL(src.scope, src.key), t2 = pickL(to.scope, to.key);
+    if (!f2 || !t2) return;
+    const j = t2.findIndex(x => x.id === item.id);
+    if (j > -1) t2.splice(j, 1);
+    f2.splice(Math.min(i, f2.length), 0, item);
+    persist(); if (ui.screen === 'disc') renderDisc();
+  });
+}
+function endDrag(e, cancelled){
+  if (!drag.el) return;
+  if (e && e.pointerId !== drag.id) return;
+  const was = drag.active, target = drag.over, src = drag.src, idx = drag.idx, scope = drag.scope;
+  dragReset();
+  if (!was) return;
+  ui.noClickUntil = performance.now() + 450;
+  if (!cancelled && target) {
+    const onTray = target.classList.contains('tray-item');
+    moveExercise(src, { scope, key: onTray ? target.dataset.key : (scope === 'area' ? ui.areaKey : ui.dayKey) }, onTray ? 1e9 : idx);
+  }
+}
+document.addEventListener('pointerdown', e => {
+  if (!sess.admin || ui.screen !== 'disc' || ui.modal || ui.pick) return;
+  if (e.button > 0) return;
+  const card = e.target.closest('.ex');
+  if (!card || card.classList.contains('ro') || e.target.closest('.tool')) return;
+  const btn = card.querySelector('.ex-main');
+  const sec = card.closest('.dpanel');
+  if (!btn || !sec) return;
+  dragReset();
+  Object.assign(drag, { el: card, src: { scope: btn.dataset.scope, key: btn.dataset.key, id: btn.dataset.id }, scope: ui.tab === 'areas' ? 'area' : 'week', sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, id: e.pointerId, type: e.pointerType });
+  if (e.pointerType !== 'mouse') drag.t = setTimeout(startDrag, 280);
+});
+document.addEventListener('pointermove', e => {
+  if (!drag.el || e.pointerId !== drag.id) return;
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (!drag.active) {
+    const moved = Math.hypot(drag.x - drag.sx, drag.y - drag.sy);
+    if (drag.type === 'mouse') { if (moved > 6) startDrag(); }
+    else if (moved > 10) dragReset();
+    return;
+  }
+  moveDrag();
+});
+document.addEventListener('pointerup', e => endDrag(e, false));
+document.addEventListener('pointercancel', e => endDrag(e, true));
+window.addEventListener('blur', () => endDrag(null, true));
+document.addEventListener('touchmove', e => { if (drag.active) e.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', e => { if (drag.el && (drag.active || drag.t)) e.preventDefault(); });
+
+/* ---------- avvio ---------- */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (sync.pending) push(true); }
+  else tick();
+});
+window.addEventListener('pagehide', () => { if (sync.pending) push(true); });
+window.addEventListener('online', tick);
+
+async function loadRetry(){ conn(''); boot(); }
+async function boot(){
+  if (!CONFIGURED) { showLogin(); conn('App non ancora collegata al database.', true); return; }
+  let saved = null;
+  try { saved = sessionStorage.getItem(SKEY); } catch (e) {}
+  if (saved) {
+    try { await startSession(saved); return; }
+    catch (e) {
+      if (e.offline) { showLogin('Nessuna connessione. Riprova.'); conn('Nessuna connessione a internet.', true); return; }
+      try { sessionStorage.removeItem(SKEY); } catch (er) {}
+    }
+  }
+  showLogin();
+  if (!sync.iv) sync.iv = setInterval(tick, 4000);
+}
+boot();
+</script>
+</body>
+</html>
