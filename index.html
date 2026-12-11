@@ -436,7 +436,7 @@ const QS = new URLSearchParams(location.search);
 const PID = QS.get('p') || '';
 let PNAME = (QS.get('n') || '').trim().slice(0, 24);
 if (!PNAME && PID) { try { PNAME = localStorage.getItem('forge.name.' + PID) || ''; } catch (e) {} }
-const ES = {"Ciao {name}, ci alleniamo un po’?": "Hola {name}, ¿entrenamos un poco?", "Ciao, ci alleniamo un po’?": "Hola, ¿entrenamos un poco?","Cosa ti alleni?": "¿Qué entrenas?", "Scegli cosa vuoi vedere nell’app. Puoi cambiarlo quando vuoi.": "Elige lo que quieres ver en la app. Puedes cambiarlo cuando quieras.", "Solo boxe": "Solo boxeo", "Solo palestra": "Solo gimnasio", "Tutte e due": "Las dos", "BOXE + GYM": "BOXEO + GYM", "Cambia allenamenti": "Cambiar entrenamientos","Modifica più esercizi": "Editar varios ejercicios", "{n} selezionati": "{n} seleccionados", "Tutti": "Todos", "Nessuno": "Ninguno", "Es. 4×6": "Ej. 4×6", "Tocca gli esercizi da modificare. Lascia vuoto un campo per non cambiarlo.": "Toca los ejercicios que quieras editar. Deja un campo vacío para no cambiarlo.", "Applica": "Aplicar", "Seleziona almeno un esercizio": "Selecciona al menos un ejercicio", "Scrivi le ripetizioni o il recupero": "Escribe las repeticiones o el descanso", "Aggiornati {n} esercizi": "{n} ejercicios actualizados", "Aggiornato 1 esercizio": "1 ejercicio actualizado","Codice a 4 cifre": "Código de 4 cifras", "Digita il codice con la tastiera · Esc per annullare": "Escribe el código con el teclado · Esc para cancelar", "Cancella": "Borrar", "Riprova": "Reintentar", "Ciao,": "Hola,", "← Home": "← Inicio", "Lingua": "Idioma", "Esercizio": "Ejercicio", "Es. Panca piana": "Ej. Press de banca", "Tipo di allenamento": "Tipo de entrenamiento", "Parte del corpo": "Parte del cuerpo", "Ripetizioni": "Repeticiones", "Es. 3×10": "Ej. 3×10", "Durata": "Duración", "Minuti": "Minutos", "Secondi": "Segundos", "Recupero": "Descanso", "Minuti di recupero": "Minutos de descanso", "Secondi di recupero": "Segundos de descanso", "Round": "Rounds", "Meno round": "Menos rounds", "Più round": "Más rounds", "Nota": "Nota", "Es. Schiena dritta, 2 secondi in discesa": "Ej. Espalda recta, 2 segundos al bajar", "Annulla": "Cancelar", "Elimina": "Eliminar", "Salva": "Guardar", "Aggiungi esercizio": "Añadir ejercicio", "+ Nuovo esercizio": "+ Nuevo ejercicio", "Chiudi": "Cerrar", "Fatto": "Listo", "Lunedì": "Lunes", "Martedì": "Martes", "Mercoledì": "Miércoles", "Giovedì": "Jueves", "Venerdì": "Viernes", "Sabato": "Sábado", "Domenica": "Domingo", "Petto": "Pecho", "Tricipiti": "Tríceps", "Dorso": "Espalda", "Bicipiti": "Bíceps", "Gambe": "Piernas", "Spalle": "Hombros", "Abs": "Abdominales", "Attacco": "Ataque", "Difesa": "Defensa", "Footwork": "Juego de pies", "Fisico": "Físico", "Tecnica": "Técnica", "Senza tipo": "Sin tipo", "BOXE": "BOXEO", "Sala pesi": "Sala de pesas", "Ring & sacco": "Ring y saco", "Sincronizzato": "Sincronizado", "Salvataggio…": "Guardando…", "Offline · riprovo": "Sin conexión · reintentando", "Connessione…": "Conectando…", "Esci": "Salir", "Apri il tuo link": "Abre tu enlace", "Usa il link personale che ti ha mandato Nicola": "Usa el enlace personal que te envió Nicola", "Chi si allena oggi?": "¿Quién entrena hoy?", "Inserisci il tuo codice a 4 cifre": "Introduce tu código de 4 cifras", "Accesso…": "Entrando…", "Troppi tentativi. Riprova tra {n} min.": "Demasiados intentos. Vuelve a intentarlo en {n} min.", "Codice non valido · {n} tentativi rimasti": "Código no válido · quedan {n} intentos", "Codice non valido.": "Código no válido.", "Nessuna connessione. Riprova.": "Sin conexión. Inténtalo de nuevo.", "Errore del server. Riprova.": "Error del servidor. Inténtalo de nuevo.", "Sessione scaduta: inserisci di nuovo il codice": "Sesión caducada: vuelve a introducir el código", "Il tuo profilo non esiste più": "Tu perfil ya no existe", "Link copiato": "Enlace copiado", "Copia questo link:": "Copia este enlace:", "Codice per {name}": "Código para {name}", "Scegli 4 cifre: le darai tu a questa persona": "Elige 4 cifras: se las darás tú a esta persona", "Conferma il codice": "Confirma el código", "Ripeti le stesse 4 cifre": "Repite las mismas 4 cifras", "I codici non coincidono": "Los códigos no coinciden", "Creazione del profilo…": "Creando el perfil…", "Profilo di {name} creato": "Perfil de {name} creado", "Questo codice è già usato: sceglierne un altro": "Este código ya está en uso: elige otro", "Esiste già un profilo con questo nome": "Ya existe un perfil con este nombre", "Operazione non riuscita": "No se pudo completar la operación", "Nuovo codice per {name}": "Nuevo código para {name}", "Scegli 4 cifre": "Elige 4 cifras", "Nuovo codice impostato per {name}": "Nuevo código establecido para {name}", "Profilo eliminato": "Perfil eliminado", "Routine settimanale, tecnica, footwork e fisico": "Rutina semanal, técnica, juego de pies y físico", "Routine settimanale, petto, braccia, dorso, gambe, spalle e abs": "Rutina semanal, pecho, brazos, espalda, piernas, hombros y abdominales", "giorni attivi": "días activos", "esercizi": "ejercicios", "esercizio": "ejercicio", "Stai modificando la routine di <b>{name}</b>": "Estás editando la rutina de <b>{name}</b>", "← Torna al tuo profilo": "← Volver a tu perfil", "Apri routine": "Abrir rutina", "Copia link": "Copiar enlace", "Nuovo codice": "Nuevo código", "Conferma": "Confirmar", "Nessun altro profilo ancora.": "Todavía no hay otros perfiles.", "Profili": "Perfiles", "Copia il tuo link": "Copiar tu enlace", "Nome nuovo profilo, es. Marco": "Nombre del nuevo perfil, ej. Marco", "Nome del nuovo profilo": "Nombre del nuevo perfil", "Crea profilo": "Crear perfil", "Routine settimanale": "Rutina semanal", "Lavoro {t}": "Trabajo {t}", "Recuperi {t}": "Descansos {t}", "Recuperi non impostati": "Descansos sin definir", "{n} esercizio senza durata (non conteggiato)": "{n} ejercicio sin duración (no contado)", "{n} esercizi senza durata (non conteggiati)": "{n} ejercicios sin duración (no contados)", "Totale parziale": "Total parcial", "Totale": "Total", "Rip": "Rep", "Tempo": "Tiempo", "Rec": "Desc", "Duplica": "Duplicar", "Duplica esercizio": "Duplicar ejercicio", "Elimina esercizio": "Eliminar ejercicio", "Nessun esercizio · tocca per aggiungere": "Ningún ejercicio · toca para añadir", "Nessun esercizio": "Ningún ejercicio", "parziale": "parcial", "totale": "total", "Durata —": "Duración —", "Apri →": "Abrir →", "Le percentuali mostrano come si divide ogni giornata, in base al numero di esercizi. Tocca un giorno per aprirlo.": "Los porcentajes muestran cómo se reparte cada día según el número de ejercicios. Toca un día para abrirlo.", "Tocca un giorno per vedere i tuoi esercizi. Le percentuali mostrano come si divide la giornata.": "Toca un día para ver tus ejercicios. Los porcentajes muestran cómo se reparte el día.", "Routine preparata per te: puoi consultarla, ma non modificarla.": "Rutina preparada para ti: puedes consultarla, pero no modificarla.", "Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un altro giorno, portalo su uno dei giorni che compaiono in alto.": "Para cambiar el orden, mantén pulsado un ejercicio y arrástralo. Para moverlo a otro día, llévalo a uno de los días que aparecen arriba.", "← Tutti i giorni": "← Todos los días", "+ Aggiungi esercizio": "+ Añadir ejercicio", "Apri un’area per vedere e gestire i suoi esercizi. Queste liste sono condivise: le usi per costruire le routine, e cambiarle qui non modifica le routine già salvate.": "Abre un área para ver y gestionar sus ejercicios. Estas listas son compartidas: las usas para crear las rutinas, y cambiarlas aquí no modifica las rutinas ya guardadas.", "← Tutte le aree": "← Todas las áreas", "Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un’altra area, portalo su una delle aree che compaiono in alto.": "Para cambiar el orden, mantén pulsado un ejercicio y arrástralo. Para moverlo a otra área, llévalo a una de las áreas que aparecen arriba.", "Modifica esercizio": "Editar ejercicio", "Nuovo esercizio": "Nuevo ejercicio", "Scegli un’area per vedere la lista di esercizi.": "Elige un área para ver la lista de ejercicios.", "Questa lista è ancora vuota. Aggiungi esercizi nella scheda {tab}, oppure crea un nuovo esercizio.": "Esta lista todavía está vacía. Añade ejercicios en la pestaña {tab} o crea un ejercicio nuevo.", "Esercizio aggiunto": "Ejercicio añadido", "{n} esercizi aggiunti": "{n} ejercicios añadidos", "Esercizio duplicato": "Ejercicio duplicado", "Esercizio eliminato": "Ejercicio eliminado", "Esercizio aggiornato": "Ejercicio actualizado", "Scrivi un nome": "Escribe un nombre", "Ordine aggiornato": "Orden actualizado", "Spostato in {name}": "Movido a {name}", "App non ancora collegata al database.": "La app aún no está conectada a la base de datos.", "Nessuna connessione a internet.": "Sin conexión a internet."};
+const ES = {"Qui puoi adattare ripetizioni, durata e recupero degli esercizi. Le modifiche valgono solo per te.": "Aquí puedes ajustar repeticiones, duración y descanso de los ejercicios. Los cambios solo valen para ti.", "Qui cambi ripetizioni, durata e recupero solo per {name}. La lista base resta uguale per tutti.": "Aquí cambias repeticiones, duración y descanso solo para {name}. La lista base sigue igual para todos.", "Tocca un esercizio per cambiare ripetizioni, durata, recupero e nota. Nomi ed esercizi della lista non si possono modificare.": "Toca un ejercicio para cambiar repeticiones, duración, descanso y nota. Los nombres y ejercicios de la lista no se pueden modificar.","Ciao {name}, ci alleniamo un po’?": "Hola {name}, ¿entrenamos un poco?", "Ciao, ci alleniamo un po’?": "Hola, ¿entrenamos un poco?","Cosa ti alleni?": "¿Qué entrenas?", "Scegli cosa vuoi vedere nell’app. Puoi cambiarlo quando vuoi.": "Elige lo que quieres ver en la app. Puedes cambiarlo cuando quieras.", "Solo boxe": "Solo boxeo", "Solo palestra": "Solo gimnasio", "Tutte e due": "Las dos", "BOXE + GYM": "BOXEO + GYM", "Cambia allenamenti": "Cambiar entrenamientos","Modifica più esercizi": "Editar varios ejercicios", "{n} selezionati": "{n} seleccionados", "Tutti": "Todos", "Nessuno": "Ninguno", "Es. 4×6": "Ej. 4×6", "Tocca gli esercizi da modificare. Lascia vuoto un campo per non cambiarlo.": "Toca los ejercicios que quieras editar. Deja un campo vacío para no cambiarlo.", "Applica": "Aplicar", "Seleziona almeno un esercizio": "Selecciona al menos un ejercicio", "Scrivi le ripetizioni o il recupero": "Escribe las repeticiones o el descanso", "Aggiornati {n} esercizi": "{n} ejercicios actualizados", "Aggiornato 1 esercizio": "1 ejercicio actualizado","Codice a 4 cifre": "Código de 4 cifras", "Digita il codice con la tastiera · Esc per annullare": "Escribe el código con el teclado · Esc para cancelar", "Cancella": "Borrar", "Riprova": "Reintentar", "Ciao,": "Hola,", "← Home": "← Inicio", "Lingua": "Idioma", "Esercizio": "Ejercicio", "Es. Panca piana": "Ej. Press de banca", "Tipo di allenamento": "Tipo de entrenamiento", "Parte del corpo": "Parte del cuerpo", "Ripetizioni": "Repeticiones", "Es. 3×10": "Ej. 3×10", "Durata": "Duración", "Minuti": "Minutos", "Secondi": "Segundos", "Recupero": "Descanso", "Minuti di recupero": "Minutos de descanso", "Secondi di recupero": "Segundos de descanso", "Round": "Rounds", "Meno round": "Menos rounds", "Più round": "Más rounds", "Nota": "Nota", "Es. Schiena dritta, 2 secondi in discesa": "Ej. Espalda recta, 2 segundos al bajar", "Annulla": "Cancelar", "Elimina": "Eliminar", "Salva": "Guardar", "Aggiungi esercizio": "Añadir ejercicio", "+ Nuovo esercizio": "+ Nuevo ejercicio", "Chiudi": "Cerrar", "Fatto": "Listo", "Lunedì": "Lunes", "Martedì": "Martes", "Mercoledì": "Miércoles", "Giovedì": "Jueves", "Venerdì": "Viernes", "Sabato": "Sábado", "Domenica": "Domingo", "Petto": "Pecho", "Tricipiti": "Tríceps", "Dorso": "Espalda", "Bicipiti": "Bíceps", "Gambe": "Piernas", "Spalle": "Hombros", "Abs": "Abdominales", "Attacco": "Ataque", "Difesa": "Defensa", "Footwork": "Juego de pies", "Fisico": "Físico", "Tecnica": "Técnica", "Senza tipo": "Sin tipo", "BOXE": "BOXEO", "Sala pesi": "Sala de pesas", "Ring & sacco": "Ring y saco", "Sincronizzato": "Sincronizado", "Salvataggio…": "Guardando…", "Offline · riprovo": "Sin conexión · reintentando", "Connessione…": "Conectando…", "Esci": "Salir", "Apri il tuo link": "Abre tu enlace", "Usa il link personale che ti ha mandato Nicola": "Usa el enlace personal que te envió Nicola", "Chi si allena oggi?": "¿Quién entrena hoy?", "Inserisci il tuo codice a 4 cifre": "Introduce tu código de 4 cifras", "Accesso…": "Entrando…", "Troppi tentativi. Riprova tra {n} min.": "Demasiados intentos. Vuelve a intentarlo en {n} min.", "Codice non valido · {n} tentativi rimasti": "Código no válido · quedan {n} intentos", "Codice non valido.": "Código no válido.", "Nessuna connessione. Riprova.": "Sin conexión. Inténtalo de nuevo.", "Errore del server. Riprova.": "Error del servidor. Inténtalo de nuevo.", "Sessione scaduta: inserisci di nuovo il codice": "Sesión caducada: vuelve a introducir el código", "Il tuo profilo non esiste più": "Tu perfil ya no existe", "Link copiato": "Enlace copiado", "Copia questo link:": "Copia este enlace:", "Codice per {name}": "Código para {name}", "Scegli 4 cifre: le darai tu a questa persona": "Elige 4 cifras: se las darás tú a esta persona", "Conferma il codice": "Confirma el código", "Ripeti le stesse 4 cifre": "Repite las mismas 4 cifras", "I codici non coincidono": "Los códigos no coinciden", "Creazione del profilo…": "Creando el perfil…", "Profilo di {name} creato": "Perfil de {name} creado", "Questo codice è già usato: sceglierne un altro": "Este código ya está en uso: elige otro", "Esiste già un profilo con questo nome": "Ya existe un perfil con este nombre", "Operazione non riuscita": "No se pudo completar la operación", "Nuovo codice per {name}": "Nuevo código para {name}", "Scegli 4 cifre": "Elige 4 cifras", "Nuovo codice impostato per {name}": "Nuevo código establecido para {name}", "Profilo eliminato": "Perfil eliminado", "Routine settimanale, tecnica, footwork e fisico": "Rutina semanal, técnica, juego de pies y físico", "Routine settimanale, petto, braccia, dorso, gambe, spalle e abs": "Rutina semanal, pecho, brazos, espalda, piernas, hombros y abdominales", "giorni attivi": "días activos", "esercizi": "ejercicios", "esercizio": "ejercicio", "Stai modificando la routine di <b>{name}</b>": "Estás editando la rutina de <b>{name}</b>", "← Torna al tuo profilo": "← Volver a tu perfil", "Apri routine": "Abrir rutina", "Copia link": "Copiar enlace", "Nuovo codice": "Nuevo código", "Conferma": "Confirmar", "Nessun altro profilo ancora.": "Todavía no hay otros perfiles.", "Profili": "Perfiles", "Copia il tuo link": "Copiar tu enlace", "Nome nuovo profilo, es. Marco": "Nombre del nuevo perfil, ej. Marco", "Nome del nuovo profilo": "Nombre del nuevo perfil", "Crea profilo": "Crear perfil", "Routine settimanale": "Rutina semanal", "Lavoro {t}": "Trabajo {t}", "Recuperi {t}": "Descansos {t}", "Recuperi non impostati": "Descansos sin definir", "{n} esercizio senza durata (non conteggiato)": "{n} ejercicio sin duración (no contado)", "{n} esercizi senza durata (non conteggiati)": "{n} ejercicios sin duración (no contados)", "Totale parziale": "Total parcial", "Totale": "Total", "Rip": "Rep", "Tempo": "Tiempo", "Rec": "Desc", "Duplica": "Duplicar", "Duplica esercizio": "Duplicar ejercicio", "Elimina esercizio": "Eliminar ejercicio", "Nessun esercizio · tocca per aggiungere": "Ningún ejercicio · toca para añadir", "Nessun esercizio": "Ningún ejercicio", "parziale": "parcial", "totale": "total", "Durata —": "Duración —", "Apri →": "Abrir →", "Le percentuali mostrano come si divide ogni giornata, in base al numero di esercizi. Tocca un giorno per aprirlo.": "Los porcentajes muestran cómo se reparte cada día según el número de ejercicios. Toca un día para abrirlo.", "Tocca un giorno per vedere i tuoi esercizi. Le percentuali mostrano come si divide la giornata.": "Toca un día para ver tus ejercicios. Los porcentajes muestran cómo se reparte el día.", "Routine preparata per te: puoi consultarla, ma non modificarla.": "Rutina preparada para ti: puedes consultarla, pero no modificarla.", "Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un altro giorno, portalo su uno dei giorni che compaiono in alto.": "Para cambiar el orden, mantén pulsado un ejercicio y arrástralo. Para moverlo a otro día, llévalo a uno de los días que aparecen arriba.", "← Tutti i giorni": "← Todos los días", "+ Aggiungi esercizio": "+ Añadir ejercicio", "Apri un’area per vedere e gestire i suoi esercizi. Queste liste sono condivise: le usi per costruire le routine, e cambiarle qui non modifica le routine già salvate.": "Abre un área para ver y gestionar sus ejercicios. Estas listas son compartidas: las usas para crear las rutinas, y cambiarlas aquí no modifica las rutinas ya guardadas.", "← Tutte le aree": "← Todas las áreas", "Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un’altra area, portalo su una delle aree che compaiono in alto.": "Para cambiar el orden, mantén pulsado un ejercicio y arrástralo. Para moverlo a otra área, llévalo a una de las áreas que aparecen arriba.", "Modifica esercizio": "Editar ejercicio", "Nuovo esercizio": "Nuevo ejercicio", "Scegli un’area per vedere la lista di esercizi.": "Elige un área para ver la lista de ejercicios.", "Questa lista è ancora vuota. Aggiungi esercizi nella scheda {tab}, oppure crea un nuovo esercizio.": "Esta lista todavía está vacía. Añade ejercicios en la pestaña {tab} o crea un ejercicio nuevo.", "Esercizio aggiunto": "Ejercicio añadido", "{n} esercizi aggiunti": "{n} ejercicios añadidos", "Esercizio duplicato": "Ejercicio duplicado", "Esercizio eliminato": "Ejercicio eliminado", "Esercizio aggiornato": "Ejercicio actualizado", "Scrivi un nome": "Escribe un nombre", "Ordine aggiornato": "Orden actualizado", "Spostato in {name}": "Movido a {name}", "App non ancora collegata al database.": "La app aún no está conectada a la base de datos.", "Nessuna connessione a internet.": "Sin conexión a internet."};
 let LANG = 'it';
 try { LANG = localStorage.getItem('forge.lang') || ''; } catch (e) {}
 if (LANG !== 'it' && LANG !== 'es') LANG = /^es\b/i.test(navigator.language || '') ? 'es' : 'it';
@@ -504,7 +504,7 @@ async function rpc(fn, args, keep){
 const isSessionErr = e => e && e.message === 'session';
 
 /* ---------- dati in memoria (copia di quello che il server dà a questa persona) ---------- */
-let db = { accounts: [], lib: null, data: {} };
+let db = { accounts: [], lib: null, data: {}, prefs: {} };
 const sess = { token: null, me: null, admin: false };
 const SKEY = 'forge.session';
 
@@ -547,6 +547,33 @@ function normLib(raw){
   return L;
 }
 function isAdmin(){ return !!sess.admin; }
+const PREF_KEYS = ['reps', 'dur', 'rest', 'rounds', 'note'];
+function normPrefs(raw){
+  const out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [id, v] of Object.entries(raw)) {
+    if (!v || typeof v !== 'object') continue;
+    out[id] = {
+      reps: String(v.reps || '').slice(0, 20), dur: Math.max(0, +v.dur || 0), rest: Math.max(0, +v.rest || 0),
+      rounds: Math.min(50, Math.max(0, +v.rounds || 0)), note: String(v.note || '').slice(0, 200)
+    };
+  }
+  return out;
+}
+/* lista "limitata": un amico, oppure l'amministratore che guarda il profilo di un amico */
+function listLimited(){ return !(sess.admin && !ui.real); }
+function prefsOf(id){ return db.prefs[id] || (db.prefs[id] = {}); }
+function effList(area, kind){
+  const base = lib(kind || ui.kind)[area] || [];
+  if (!listLimited()) return base;
+  const pr = prefsOf(ui.user.id);
+  return base.map(ex => pr[ex.id] ? { ...ex, ...pr[ex.id], id: ex.id, name: ex.name } : ex);
+}
+function setPref(id, vals){
+  const pr = prefsOf(ui.user.id), o = {};
+  PREF_KEYS.forEach(k => { o[k] = vals[k]; });
+  pr[id] = normPrefs({ x: o }).x;
+}
 function lib(kind){
   if (!db.lib || !db.lib[kind]) db.lib = normLib(db.lib);
   return db.lib[kind];
@@ -684,7 +711,7 @@ async function startSession(token){
 function endSession(){
   clearTimeout(sync.timer); sync.timer = 0; sync.pending = false;
   sess.token = null; sess.me = null; sess.admin = false;
-  db = { accounts: [], lib: null, data: {} }; sync.last = {};
+  db = { accounts: [], lib: null, data: {}, prefs: {} }; sync.last = {};
   try { sessionStorage.removeItem(SKEY); } catch (e) {}
   ui.user = null; ui.real = null; ui.modal = null; ui.pick = null; ui.dayKey = null; ui.areaKey = null;
   $('#overlay').classList.remove('on'); $('#pickOverlay').classList.remove('on');
@@ -702,25 +729,26 @@ async function logout(){
 }
 
 const sync = { last: {}, timer: 0, pending: false, pushing: false, again: false, polling: false, gen: 0, fail: 0 };
-function localPiece(k){ return k === 'lib' ? db.lib : (db.data[k.slice(2)] || null); }
-function setPiece(k, obj){ if (k === 'lib') db.lib = obj; else db.data[k.slice(2)] = obj; }
+function localPiece(k){ return k === 'lib' ? db.lib : k[0] === 'p' ? (db.prefs[k.slice(2)] || null) : (db.data[k.slice(2)] || null); }
+function setPiece(k, obj){ if (k === 'lib') db.lib = obj; else if (k[0] === 'p') db.prefs[k.slice(2)] = obj; else db.data[k.slice(2)] = obj; }
 
 /* applica lo stato del server; l'amministratore non perde le modifiche non ancora salvate */
 function applyState(st, fresh){
   let changed = false;
   sess.admin = !!st.admin;
-  if (!sess.admin) {
-    const me = st.me, R = normRoutine(st.routine);
-    db.accounts = [{ id: me, name: st.name || '', admin: false, c: 0 }];
-    if (canon(R) !== canon(db.data[me] || null)) { db.data = { [me]: R }; changed = true; }
-    sync.last['r:' + me] = canon(R);
-    if (!db.lib) db.lib = normLib({});
-    return changed;
-  }
-  const accs = (st.profiles || []).map(p => ({ id: p.id, name: p.name, admin: !!p.admin, c: p.c || 0 }));
-  if (canon(accs) !== canon(db.accounts)) { db.accounts = accs; changed = true; }
   const remote = { lib: normLib(st.lib) };
-  for (const [id, d] of Object.entries(st.routines || {})) remote['r:' + id] = normRoutine(d);
+  if (!sess.admin) {
+    const me = st.me;
+    const accs = [{ id: me, name: st.name || '', admin: false, c: 0 }];
+    if (canon(accs) !== canon(db.accounts)) { db.accounts = accs; changed = true; }
+    remote['r:' + me] = normRoutine(st.routine);
+    remote['p:' + me] = normPrefs(st.prefs);
+  } else {
+    const accs = (st.profiles || []).map(p => ({ id: p.id, name: p.name, admin: !!p.admin, c: p.c || 0 }));
+    if (canon(accs) !== canon(db.accounts)) { db.accounts = accs; changed = true; }
+    for (const [id, d] of Object.entries(st.routines || {})) remote['r:' + id] = normRoutine(d);
+    for (const a of accs) remote['p:' + a.id] = normPrefs((st.prefs || {})[a.id]);
+  }
   for (const [k, obj] of Object.entries(remote)) {
     const R = canon(obj), L = canon(localPiece(k));
     if (R === L) { sync.last[k] = R; continue; }
@@ -730,28 +758,32 @@ function applyState(st, fresh){
   for (const id of Object.keys(db.data)) {
     if (!db.accounts.some(a => a.id === id)) { delete db.data[id]; delete sync.last['r:' + id]; changed = true; }
   }
+  for (const id of Object.keys(db.prefs)) {
+    if (!db.accounts.some(a => a.id === id)) { delete db.prefs[id]; delete sync.last['p:' + id]; }
+  }
   return changed;
 }
 function persist(){
-  if (!sess.admin) return;
+  if (!sess.token) return;
   sync.pending = true; setSync('saving');
   clearTimeout(sync.timer); sync.timer = setTimeout(() => push(), 400);
 }
 async function push(keep){
   clearTimeout(sync.timer); sync.timer = 0;
-  if (!sess.token || !sess.admin) { sync.pending = false; return; }
+  if (!sess.token) { sync.pending = false; return; }
   if (sync.pushing) { sync.again = true; return; }
   sync.pushing = true; sync.pending = false; sync.gen++;
   try {
     do {
       sync.again = false;
-      const jobs = ['lib', ...Object.keys(db.data).map(id => 'r:' + id)];
+      const jobs = sess.admin ? ['lib', ...Object.keys(db.data).map(id => 'r:' + id), ...Object.keys(db.prefs).map(id => 'p:' + id)] : ['p:' + sess.me];
       for (const k of jobs) {
         if (!localPiece(k)) continue;
         const L = canon(localPiece(k));
         if (L === sync.last[k]) continue;
         setSync('saving');
         if (k === 'lib') await rpc('forge_save_lib', { p_token: sess.token, p_data: JSON.parse(L) }, keep);
+        else if (k[0] === 'p') await rpc('forge_save_prefs', { p_token: sess.token, p_uid: k.slice(2), p_data: JSON.parse(L) }, keep);
         else await rpc('forge_save_routine', { p_token: sess.token, p_uid: k.slice(2), p_data: JSON.parse(L) }, keep);
         sync.last[k] = L; sync.gen++;
       }
@@ -927,13 +959,11 @@ function openKind(kind){
 function renderDisc(){
   const C = CATS[ui.kind];
   setAccent(ui.kind);
-  const full = sess.admin && !ui.real;
-  if (ui.bulk && (ui.tab !== 'areas' || ui.areaKey !== ui.bulk.key || !sess.admin)) ui.bulk = null;
-  if (!full) ui.tab = 'week';
+  if (ui.bulk && (ui.tab !== 'areas' || ui.areaKey !== ui.bulk.key)) ui.bulk = null;
   $('#discKicker').textContent = [C.kicker, ui.user.id !== sess.me ? ui.user.name : ''].filter(Boolean).join(' · ');
   $('#discKicker').style.display = $('#discKicker').textContent ? '' : 'none';
   $('#discTitle').textContent = C.label;
-  const tabs = full ? [['week',t('Routine settimanale')],['areas',C.areaTitle]] : [['week',t('Routine settimanale')]];
+  const tabs = [['week',t('Routine settimanale')],['areas',C.areaTitle]];
   $('#discTabs').innerHTML = tabs.map(([t, l]) => `<button class="${ui.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${esc(l)}</button>`).join('');
   const d = userData(ui.user.id)[ui.kind];
   $('#discBody').innerHTML = ui.tab === 'week' ? weekHTML(d) : (ui.areaKey ? areaDetailHTML(d) : areasHTML(d));
@@ -999,7 +1029,7 @@ function exHTML(ex, scope, key, o = {}){
       ${ex.note ? `<span class="note">${esc(ex.note)}</span>` : ''}
     </span>
     </button>
-    ${o.ro ? '' : `<span class="tools">
+    ${o.ro || o.noTools ? '' : `<span class="tools">
       <button type="button" class="tool" data-act="dup" data-scope="${scope}" data-key="${key}" data-id="${esc(ex.id)}" aria-label="${t('Duplica esercizio')}" title="${t('Duplica')}">${COPY}</button>
       <button type="button" class="tool x" data-act="del" data-scope="${scope}" data-key="${key}" data-id="${esc(ex.id)}" aria-label="${t('Elimina esercizio')}" title="${t('Elimina')}">${XICON}</button>
     </span>`}
@@ -1056,7 +1086,10 @@ function dayDetailHTML(d){
     <p class="sub dhint">${hint}</p>`;
 }
 function areasHTML(d){
-  const note = `<p class="sub" style="margin-bottom:16px">${t('Apri un’area per vedere e gestire i suoi esercizi. Queste liste sono condivise: le usi per costruire le routine, e cambiarle qui non modifica le routine già salvate.')}</p>`;
+  const noteTxt = !listLimited() ? t('Apri un’area per vedere e gestire i suoi esercizi. Queste liste sono condivise: le usi per costruire le routine, e cambiarle qui non modifica le routine già salvate.')
+    : sess.admin ? t('Qui cambi ripetizioni, durata e recupero solo per {name}. La lista base resta uguale per tutti.', { name: esc(ui.user.name) })
+    : t('Qui puoi adattare ripetizioni, durata e recupero degli esercizi. Le modifiche valgono solo per te.');
+  const note = `<p class="sub" style="margin-bottom:16px">${noteTxt}</p>`;
   return note + `<div class="dgrid dgrid2">${CATS[ui.kind].areas.map(([k, label]) => {
     const n = d.areas[k].length;
     return `<button class="dcard" data-act="openArea" data-key="${k}">
@@ -1067,15 +1100,16 @@ function areasHTML(d){
 }
 function areaDetailHTML(d){
   const k = ui.areaKey, a = CATS[ui.kind].areas.find(x => x[0] === k);
-  const list = d.areas[k] || [];
+  const lim = listLimited();
+  const list = effList(k);
   return `<button class="link" data-act="backList">${t('← Tutte le aree')}</button>
     <h2 class="dtitle"><i class="tag-dot t-${k}"></i>${esc(a ? a[1] : k)}</h2>
     ${bulkHTML(list)}
     <section class="dpanel" data-area="${k}">
-      ${list.length ? list.map(ex => exHTML(ex, 'area', k, { selMode: !!ui.bulk, checked: !!ui.bulk && ui.bulk.sel.has(ex.id) })).join('') : `<div class="empty">${t('Nessun esercizio')}</div>`}
-      ${ui.bulk ? '' : `<button class="add" data-act="add" data-scope="area" data-key="${k}">${t('+ Aggiungi esercizio')}</button>`}
+      ${list.length ? list.map(ex => exHTML(ex, 'area', k, { selMode: !!ui.bulk, checked: !!ui.bulk && ui.bulk.sel.has(ex.id), noTools: lim })).join('') : `<div class="empty">${t('Nessun esercizio')}</div>`}
+      ${ui.bulk || lim ? '' : `<button class="add" data-act="add" data-scope="area" data-key="${k}">${t('+ Aggiungi esercizio')}</button>`}
     </section>
-    <p class="sub dhint">${t('Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un’altra area, portalo su una delle aree che compaiono in alto.')}</p>`;
+    <p class="sub dhint">${lim ? t('Tocca un esercizio per cambiare ripetizioni, durata, recupero e nota. Nomi ed esercizi della lista non si possono modificare.') : t('Per cambiare l’ordine tieni premuto un esercizio e trascinalo. Per spostarlo in un’altra area, portalo su una delle aree che compaiono in alto.')}</p>`;
 }
 
 /* ---------- modifica di più esercizi insieme (solo amministratore) ---------- */
@@ -1105,7 +1139,7 @@ function bulkCount(){
 }
 function bulkSetAll(on){
   if (!ui.bulk) return;
-  const list = listFor('area', ui.bulk.key) || [];
+  const list = effList(ui.bulk.key);
   ui.bulk.sel = new Set(on ? list.map(x => x.id) : []);
   document.querySelectorAll('.dpanel .ex.pick').forEach(el => el.classList.toggle('on', on));
   bulkCount();
@@ -1117,27 +1151,32 @@ function bulkToggle(id, el){
   bulkCount();
 }
 function bulkApply(){
-  if (!ui.bulk || !sess.admin) return;
-  const list = listFor('area', ui.bulk.key);
+  if (!ui.bulk) return;
+  const lim = listLimited();
+  const list = lim ? effList(ui.bulk.key) : listFor('area', ui.bulk.key);
   if (!list) return;
   const reps = $('#bReps').value.trim(), rm = $('#bRestMin').value.trim(), rs = $('#bRestSec').value.trim();
   if (!ui.bulk.sel.size) { toast(t('Seleziona almeno un esercizio')); return; }
   if (!reps && rm === '' && rs === '') { toast(t('Scrivi le ripetizioni o il recupero')); $('#bReps').focus(); return; }
   const rest = (rm === '' && rs === '') ? null : Math.max(0, parseInt(rm, 10) || 0) * 60 + Math.min(59, Math.max(0, parseInt(rs, 10) || 0));
-  const before = JSON.parse(JSON.stringify(list));
+  const owner = ui.user.id;
+  const before = JSON.parse(JSON.stringify(lim ? prefsOf(owner) : list));
   let n = 0;
   for (const ex of list) {
     if (!ui.bulk.sel.has(ex.id)) continue;
-    if (reps) ex.reps = reps;
-    if (rest !== null) ex.rest = rest;
+    if (lim) setPref(ex.id, { ...ex, ...(reps ? { reps } : {}), ...(rest !== null ? { rest } : {}) });
+    else {
+      if (reps) ex.reps = reps;
+      if (rest !== null) ex.rest = rest;
+    }
     n++;
   }
   const key = ui.bulk.key;
   ui.bulk = null;
   persist(); renderDisc();
   toast(n === 1 ? t('Aggiornato 1 esercizio') : t('Aggiornati {n} esercizi', { n }), () => {
-    const l = listFor('area', key); if (!l) return;
-    l.splice(0, l.length, ...before);
+    if (lim) db.prefs[owner] = before;
+    else { const l = listFor('area', key); if (!l) return; l.splice(0, l.length, ...before); }
     persist(); if (ui.screen === 'disc') renderDisc();
   });
 }
@@ -1160,12 +1199,14 @@ function scopeLabel(scope, key){
   return `${C.label} · ${a ? a[1] : key}`;
 }
 function openModal(scope, key, id){
-  if (!sess.admin) return;
-  const list = listFor(scope, key);
+  const lim = scope === 'area' && listLimited();
+  if (!sess.admin && !lim) return;
+  if (lim && !id) return;
+  const list = lim ? effList(key) : listFor(scope, key);
   if (!list) return;
   const ex = id ? list.find(x => x.id === id) : null;
   if (id && !ex) return;
-  ui.modal = { scope, key, id: ex ? ex.id : null, tag: scope === 'area' ? key : (ex ? (ex.tag || '') : CATS[ui.kind].areas[0][0]) };
+  ui.modal = { lim, scope, key, id: ex ? ex.id : null, tag: scope === 'area' ? key : (ex ? (ex.tag || '') : CATS[ui.kind].areas[0][0]) };
   $('#mSub').textContent = scopeLabel(scope, key);
   $('#mTitle').textContent = t(ex ? 'Modifica esercizio' : 'Nuovo esercizio');
   $('#fName').value = ex ? ex.name : '';
@@ -1176,17 +1217,18 @@ function openModal(scope, key, id){
   $('#fNote').value = ex && ex.note ? ex.note : '';
   $('#fRestMin').value = ex && ex.rest >= 60 ? Math.floor(ex.rest / 60) : '';
   $('#fRestSec').value = ex && ex.rest && ex.rest % 60 ? ex.rest % 60 : '';
-  $('#mDelete').style.display = ex ? '' : 'none';
+  $('#mDelete').style.display = ex && !lim ? '' : 'none';
+  $('#fName').readOnly = lim;
+  $('#tagField').style.display = lim ? 'none' : '';
   $('#tagField label').textContent = t(ui.kind === 'boxe' ? 'Tipo di allenamento' : 'Parte del corpo');
   $('#tagChips').innerHTML = CATS[ui.kind].areas.map(([k, l]) => `<button type="button" class="chip t-${k}" data-act="tag" data-tag="${k}"><i class="tag-dot"></i>${esc(l)}</button>`).join('');
   paintChips();
   $('#overlay').classList.add('on');
-  if (matchMedia('(pointer:fine)').matches) setTimeout(() => $('#fName').focus(), 60);
+  if (matchMedia('(pointer:fine)').matches) setTimeout(() => $(lim ? '#fReps' : '#fName').focus(), 60);
 }
 function libraryFor(area){
-  const d = userData(ui.user.id)[ui.kind];
   const seen = new Set(), out = [];
-  d.areas[area].forEach(ex => {
+  effList(area).forEach(ex => {
     const sig = [String(ex.name || '').trim().toLowerCase(), ex.reps || '', ex.dur || 0, ex.rest || 0, ex.rounds || 0, ex.note || ''].join('|');
     if (!seen.has(sig)) { seen.add(sig); out.push(ex); }
   });
@@ -1279,7 +1321,7 @@ function deleteEx(){
 }
 $('#exForm').addEventListener('submit', e => {
   e.preventDefault();
-  const m = ui.modal; if (!m || !sess.admin) return;
+  const m = ui.modal; if (!m || (!sess.admin && !m.lim)) return;
   const name = $('#fName').value.trim();
   if (!name) { $('#fName').focus(); return; }
   const dur = Math.max(0, parseInt($('#fMin').value, 10) || 0) * 60 + Math.min(59, Math.max(0, parseInt($('#fSec').value, 10) || 0));
@@ -1293,6 +1335,12 @@ $('#exForm').addEventListener('submit', e => {
     note: $('#fNote').value.trim(),
     ...(m.scope === 'week' ? { tag: m.tag } : {})
   };
+  if (m.lim) {
+    setPref(m.id, item);
+    persist(); closeModal(); renderDisc();
+    toast(t('Esercizio aggiornato'));
+    return;
+  }
   const list = listFor(m.scope, m.key);
   const i = list.findIndex(x => x.id === item.id);
   if (m.scope === 'area' && m.tag && m.tag !== m.key) {
@@ -1351,7 +1399,7 @@ document.addEventListener('click', e => {
     case 'tag': if (ui.modal) { ui.modal.tag = el.dataset.tag; paintChips(); } break;
     case 'mDelete': deleteEx(); break;
     case 'lang': setLang(el.dataset.l); break;
-    case 'bulkStart': if (sess.admin && ui.areaKey) { ui.bulk = { key: ui.areaKey, sel: new Set() }; renderDisc(); } break;
+    case 'bulkStart': if (ui.areaKey) { ui.bulk = { key: ui.areaKey, sel: new Set() }; renderDisc(); } break;
     case 'bulkToggle': bulkToggle(el.dataset.id, el); break;
     case 'bulkAll': bulkSetAll(true); break;
     case 'bulkNone': bulkSetAll(false); break;
@@ -1496,7 +1544,7 @@ function endDrag(e, cancelled){
   }
 }
 document.addEventListener('pointerdown', e => {
-  if (!sess.admin || ui.screen !== 'disc' || ui.modal || ui.pick || ui.bulk) return;
+  if (!sess.admin || ui.screen !== 'disc' || ui.modal || ui.pick || ui.bulk || (ui.tab === 'areas' && listLimited())) return;
   if (e.button > 0) return;
   const card = e.target.closest('.ex');
   if (!card || card.classList.contains('ro') || e.target.closest('.tool')) return;
