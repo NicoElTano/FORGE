@@ -270,6 +270,16 @@ body.dragging *{cursor:grabbing!important}
 .ex.pick.on .ck{background:var(--accent);border-color:var(--accent)}
 .ex.pick.on .ck::after{content:"✓";color:var(--on-accent);font-size:13px;font-weight:700;line-height:1}
 .dpanel .ex.pick,.dpanel .ex.pick .ex-main{cursor:pointer}
+#splash{position:fixed;inset:0;z-index:200;background:#05060A;display:grid;place-items:center;transition:opacity .35s ease,visibility .35s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+#splash .sp-mark polyline,#splash .sp-mark polygon{stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw .7s cubic-bezier(.6,0,.2,1) forwards;animation-delay:var(--d)}
+#splash .sp-word{font-family:'Montserrat',var(--display);font-weight:800;font-size:26px;letter-spacing:.32em;padding-left:.32em;color:var(--white);opacity:0;transform:translateY(6px);animation:spWord .45s ease .75s forwards}
+#splash .sp-mark{filter:drop-shadow(0 0 22px rgba(139,92,246,.35));animation:spGlow 1.4s ease .2s forwards}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spWord{to{opacity:1;transform:none}}
+@keyframes spGlow{0%{transform:scale(.94)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#splash .sp-mark polyline,#splash .sp-mark polygon{stroke-dashoffset:0}#splash .sp-word{opacity:1;transform:none}}
 .prof-panel{margin-top:32px;max-width:720px;display:flex;flex-direction:column;gap:10px}
 .prof-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,var(--raised),var(--surface))}
 .prof-row .pn{font-weight:600;font-size:15px}
@@ -279,6 +289,7 @@ body.dragging *{cursor:grabbing!important}
 </style>
 </head>
 <body>
+<div id="splash" role="presentation"><div class="sp-in"><svg class="sp-mark" aria-hidden="true" width="150" height="150" viewBox="0 0 100 100"><defs><linearGradient id="gsp" gradientUnits="userSpaceOnUse" x1="10" y1="12" x2="90" y2="92"><stop offset="0" stop-color="#B79CFF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><g fill="none" stroke="url(#gsp)" stroke-linejoin="round" stroke-linecap="round"><polygon pathLength="1" style="--d:0.00s" points="30.00,12.00 70.00,12.00 90.00,34.00 50.00,92.00 10.00,34.00" stroke-width="4.2"/><g stroke-width="3.2"><polyline pathLength="1" style="--d:0.08s" points="65.00,20.00 35.00,20.00 21.00,34.00 50.00,80.00 79.00,34.00"/><polyline pathLength="1" style="--d:0.16s" points="65.00,20.00 73.40,28.40"/><polyline pathLength="1" style="--d:0.24s" points="35.00,20.00 50.00,80.00"/><polyline pathLength="1" style="--d:0.32s" points="21.00,34.00 52.26,34.00"/><polyline pathLength="1" style="--d:0.40s" points="65.00,20.00 52.26,34.00 64.87,54.00"/><polyline pathLength="1" style="--d:0.48s" points="59.26,34.00 79.00,34.00"/></g></g></svg><div class="sp-word">FORGE</div></div></div>
 <div class="shell">
 
   <header class="topbar" id="topbar" style="display:none">
@@ -1597,6 +1608,11 @@ async function boot(){
   if (!sync.iv) sync.iv = setInterval(tick, 4000);
 }
 boot();
+(function(){
+  const sp = document.getElementById('splash'); if (!sp) return;
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 400); }, quick ? 500 : 1650);
+})();
 </script>
 </body>
 </html>
